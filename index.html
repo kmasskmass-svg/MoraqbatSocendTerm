@@ -552,7 +552,7 @@ function resultHtml(){
   const sum=hits.length?`<b>${nCom(hits.length)}</b>${kind==='day'?'':` في ${days===2?'يومين':nDay(days)}`}، و<b>${nStu(stu)}</b>`:'';
   return navHtml(kind!=='all')+`<h2 class="ttl">${K.title(val)}</h2><div class="res-bar">${sum}</div>`
     +`<div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 صورة</button>`
-    +(kind!=='all'&&hits.length?'<button type="button" class="abtn" data-act="ics">📆 إضافة إلى التقويم</button>':'')
+    +(kind!=='all'&&(hits.length||gens.length)?'<button type="button" class="abtn" data-act="ics">📆 إضافة إلى التقويم</button>':'')
     +(kind==='trainer'?`<button type="button" class="abtn" data-act="mine">${my===val?'✕ إلغاء حفظ اسمي':'☆ هذا اسمي، احفظه'}</button>`:'')+`</div>`
     +(kind==='all'?`<div class="tabs"><button type="button" class="tab" data-go="all" aria-pressed="${!grid}">حسب الأيام</button><button type="button" class="tab" data-go="all" data-g="1" aria-pressed="${grid}">حسب المدربين</button></div>`:'')
     +(grid?gridHtml():nextHtml(hits,gens)+daysHtml(hits,gens));
@@ -571,23 +571,27 @@ function render(){
 
 /* ── ملف التقويم ──────────────────────────────────────────────── */
 // موعد واحد لكل فترة. الملف لا يذكر مدة الاختبار، فيُسجَّل وقت البدء وحده مع تنبيه قبله بساعة
-function icsText(hits){
+// ومقرر مبنى الدراسات العامة (14) له موعد مستقل لأن مكانه مختلف
+function icsText(hits,gens){
   const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
   const e=t=>t.replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\n/g,'\\n');
   // السطر في ملفات التقويم لا يتجاوز 75 بايتًا
   const fold=l=>{let o='',n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1;}o+=c;n+=b;}return o;};
   const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abha TVTC//Exam Committees 1448//AR','CALSCALE:GREGORIAN'];
+  const add=(di,pi,id,title,place,desc)=>out.push('BEGIN:VEVENT',`UID:${DAYS[di].iso}-${pi+1}-${id}@abha-exams-1448`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(startOf(di,pi))}`,
+    `SUMMARY:${e(title)}`,`LOCATION:${e('الكلية التقنية بأبها، '+place)}`,`DESCRIPTION:${e(PERIODS[pi].join(' ')+'\n'+desc)}`,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير بالاختبار','TRIGGER:-PT1H','END:VALARM','END:VEVENT');
   DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>{
-    const x=hits.filter(r=>r.di===di&&r.pi===pi); if(!x.length)return;
-    const rooms=x.map(r=>r.room).join('، '), names=[...new Set(x.map(r=>r.course))].join('، ');
-    out.push('BEGIN:VEVENT',`UID:${d.iso}-${pi+1}-${x.map(r=>r.room).join('-')}@abha-exams-1448`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(startOf(di,pi))}`,
-      `SUMMARY:${e(`اختبار ${names} (قاعة ${rooms})`)}`,`LOCATION:${e(`الكلية التقنية بأبها، قاعة ${rooms}`)}`,
-      `DESCRIPTION:${e(PERIODS[pi].join(' ')+'\n'+x.map(r=>`قاعة ${r.room}، لجنة ${r.com}: ${r.course} (${r.code})، شعبة ${r.sec}، ${nStu(r.n)}، ${r.trs.join(' / ')}`).join('\n'))}`,
-      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير بالاختبار','TRIGGER:-PT1H','END:VALARM','END:VEVENT');
+    const here=r=>r.di===di&&r.pi===pi, x=hits.filter(here);
+    gens.filter(here).forEach(g=>add(di,pi,'b14',`اختبار ${g.course} ${g.code} (مبنى الدراسات العامة 14)`,'مبنى الدراسات العامة (14)',`${g.course} (${g.code})`));
+    if(x.length){
+      const rooms=x.map(r=>r.room).join('، ');
+      add(di,pi,x.map(r=>r.room).join('-'),`اختبار ${uniq(x.map(r=>r.course)).join('، ')} (قاعة ${rooms})`,`قاعة ${rooms}`,
+        x.map(r=>`قاعة ${r.room}، لجنة ${r.com}: ${r.course} (${r.code})، شعبة ${r.sec}، ${nStu(r.n)}، ${r.trs.join(' / ')}`).join('\n'));
+    }
   }));
   return out.concat('END:VCALENDAR').map(fold).join('\r\n')+'\r\n';
 }
-
 
 /* ── نافذة الصورة: مشاركة أو نسخ أو حفظ ───────────────────────── */
 // المشاركة تفتح قائمة الجهاز نفسه، وفيها واتساب وتليجرام وكل تطبيق مثبّت يقبل الصور.
@@ -630,7 +634,7 @@ const ACT={
     try{await navigator.clipboard.writeText(location.href);flash(b,'✓ نُسخ الرابط');}catch(e){flash(b,'انسخ الرابط من المتصفح');}
   },
   ics(){
-    const a=document.createElement('a'), u=URL.createObjectURL(new Blob([icsText(found()[0])],{type:'text/calendar;charset=utf-8'}));
+    const a=document.createElement('a'), u=URL.createObjectURL(new Blob([icsText(...found())],{type:'text/calendar;charset=utf-8'}));
     a.href=u; a.download='لجان-الاختبارات-1448.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000);
   },
   async img(btn){
