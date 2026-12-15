@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جدول المراقبات النهائية — قسم تقنية الأعمال 1447هـ</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <title>جدول لجان الاختبارات النهائية — قسم تقنيات الأعمال 1448هـ</title>
+  <meta name="description" content="قاعات ولجان الاختبارات النهائية لقسم تقنيات الأعمال بالكلية التقنية بأبها، الفصل التدريبي الأول 1448هـ">
+  <meta name="theme-color" content="#0c1e2d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="لجان الاختبارات">
+  <meta property="og:title" content="جدول لجان الاختبارات النهائية 1448هـ">
+  <meta property="og:description" content="قسم تقنيات الأعمال بالكلية التقنية بأبها: ابحث باسمك واعرف لجانك وقاعاتها">
+  <meta property="og:image" content="https://kmasskmass-svg.github.io/MoraqbatSocendTerm/icon-512.png">
+  <meta property="og:url" content="https://kmasskmass-svg.github.io/MoraqbatSocendTerm/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <script src="html2canvas.min.js" defer></script>
   <style>
     *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
     :root{
@@ -14,6 +26,9 @@
       --border:#dee4ef; --even:#f4f7fc; --hi:#fef8e6;
     }
     body{font-family:'Tajawal',Arial,sans-serif;background:var(--cream);color:var(--text);direction:rtl;font-size:14px}
+    button,input{font-family:inherit}
+    button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    [hidden]{display:none!important}
 
     /* HEADER */
     .site-header{background:linear-gradient(155deg,#0a1a27 0%,#1a3448 100%);color:#fff;padding:20px 28px 16px;text-align:center;position:relative;overflow:hidden;border-bottom:3px solid var(--gold)}
@@ -22,406 +37,627 @@
     .hdr-org{font-size:12px;font-weight:300;color:rgba(255,255,255,.65);margin-bottom:3px}
     .hdr-col{font-size:14px;font-weight:500;color:var(--gold2);margin-bottom:7px}
     .hdr-title{font-size:17px;font-weight:700;line-height:1.55}
+    .hdr-sub{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
 
     /* CONTROLS */
     .ctrl-bar{background:#fff;padding:12px 20px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.07);position:sticky;top:0;z-index:300}
     .cg{display:flex;flex-direction:column;gap:5px}
-    .clabel{font-size:11px;font-weight:700;color:var(--textmd);text-transform:uppercase;letter-spacing:.5px}
-    .name-wrap{position:relative;width:250px}
-    .name-inp{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:8px 36px 8px 12px;font-family:'Tajawal',sans-serif;font-size:13.5px;color:var(--text);background:var(--even);outline:none;transition:border-color .2s,box-shadow .2s}
-    .name-inp:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(196,150,42,.1)}
-    .name-clear{position:absolute;left:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--textmd);font-size:15px;line-height:1;display:none;user-select:none}
-    .name-clear:hover{color:var(--navy)}
-    .ac-drop{position:absolute;top:calc(100% + 4px);right:0;left:0;background:#fff;border:1.5px solid var(--gold);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.13);z-index:600;max-height:230px;overflow-y:auto;display:none}
-    .ac-item{padding:9px 13px;font-size:13px;cursor:pointer;border-bottom:1px solid #f0f0f0;transition:background .12s}
+    .clabel{font-size:12px;font-weight:700;color:var(--textmd)}
+    .name-wrap{position:relative;width:290px;max-width:100%}
+    .name-inp{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:9px 12px 9px 38px;font-size:14px;color:var(--text);background:var(--even)}
+    .name-inp:focus{border-color:var(--gold);background:#fff}
+    .name-clear{position:absolute;left:2px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--textmd);font-size:15px;width:34px;height:34px;border:0;background:none}
+    .ac-drop{position:absolute;top:calc(100% + 4px);right:0;left:0;background:#fff;border:1.5px solid var(--gold);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.13);z-index:600;max-height:250px;overflow-y:auto}
+    .ac-item{padding:10px 13px;font-size:13.5px;cursor:pointer;border-bottom:1px solid #f0f0f0}
     .ac-item:last-child{border-bottom:none}
     .ac-item:hover,.ac-item.ac-sel{background:var(--hi)}
-    .ac-item mark{background:none;color:var(--gold);font-weight:700}
-    .ac-num{color:var(--textmd);font-size:11px;margin-left:5px}
-    .dg{flex:1;min-width:300px}
+    .dg{flex:1;min-width:0}
     .date-btns{display:flex;gap:5px;flex-wrap:wrap}
-    .dbtn{border:1.5px solid var(--border);border-radius:6px;padding:5px 10px;font-family:'Tajawal',sans-serif;font-size:11px;font-weight:500;cursor:pointer;color:var(--textmd);background:var(--even);line-height:1.45;text-align:center;transition:all .17s}
+    .dbtn{border:1.5px solid var(--border);border-radius:6px;padding:5px 11px;font-size:12px;font-weight:500;cursor:pointer;color:var(--textmd);background:var(--even);line-height:1.45;text-align:center;white-space:nowrap}
+    .dbtn small{font-size:11px}
     .dbtn:hover{border-color:var(--gold);color:var(--text);background:#fff}
-    .dbtn.d-active{background:var(--navy);border-color:var(--navy);color:var(--gold2);font-weight:700}
-    .dbtn.d-all{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
-    .actions{display:flex;align-items:flex-end;gap:8px}
-    .abtn{padding:8px 15px;border-radius:7px;font-family:'Tajawal',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;border:none;display:flex;align-items:center;gap:5px;transition:all .17s;white-space:nowrap}
-    .abtn-print{background:var(--navy);color:#fff}
-    .abtn-print:hover{background:var(--navy2)}
-    .abtn-img{background:var(--gold);color:var(--navy)}
+    .dbtn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--gold2);font-weight:700}
+    .actions{display:flex;align-self:center;gap:8px;flex-wrap:wrap}
+    .abtn{padding:9px 14px;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy);white-space:nowrap}
+    .abtn:hover{background:var(--even)}
+    .abtn-img{background:var(--gold);border-color:var(--gold)}
     .abtn-img:hover{background:var(--gold2)}
-    .abtn-img:disabled{opacity:.6;cursor:not-allowed}
-    .res-bar{padding:5px 20px 2px;font-size:12px;color:var(--textmd);min-height:20px}
+    .abtn:disabled{opacity:.6;cursor:wait}
 
-    /* TABLE */
-    .tbl-wrap{padding:12px 14px 28px;overflow-x:auto}
-    table.mt{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 20px rgba(0,0,0,.1);min-width:960px;font-size:13px}
-    .mt thead tr:first-child th{background:var(--navy);color:#fff;padding:10px 6px 8px;text-align:center;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.08);transition:background .2s}
-    .mt thead tr:first-child th.hf{background:#091525;font-size:12px}
-    .mt thead tr:first-child th.col-act{background:#a07a10!important;color:#fff!important}
-    .mt thead tr:nth-child(2) th{background:var(--navy2);color:var(--gold2);padding:5px 6px;text-align:center;font-size:11px;font-weight:500;border:1px solid rgba(255,255,255,.06);transition:background .2s,color .2s}
-    .mt thead tr:nth-child(2) th.col-act{background:var(--gold)!important;color:var(--navy)!important;font-weight:700}
-    .mt tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+    /* VIEW SWITCH + RESULT */
+    .sub-bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:14px 20px 4px}
+    .tabs{display:flex;border:1.5px solid var(--navy);border-radius:8px;overflow:hidden}
+    .tab{border:0;background:#fff;color:var(--navy);padding:8px 16px;font-size:13.5px;font-weight:700;cursor:pointer}
+    .tab[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+    .res-bar{font-size:13.5px;color:var(--textmd)}
+    .res-bar b{color:var(--text)}
+    main{padding:10px 20px 28px}
+
+    /* DAYS */
+    .day{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.08);margin-bottom:18px}
+    .day-h{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+    .day-h h2{font-size:17px;font-weight:700}
+    .day-h .hj{color:var(--gold2);font-weight:500}
+    .day-h .gr{color:rgba(255,255,255,.75);font-size:13px}
+    .today{background:var(--gold2);color:var(--navy);font-weight:700;font-size:12px;border-radius:5px;padding:1px 9px}
+    .periods{display:grid;grid-template-columns:1fr 1fr}
+    .periods.one{grid-template-columns:1fr}
+    .per+.per{border-right:2px solid var(--navy)}
+    .per h3{background:var(--navy2);color:#fff;font-size:13.5px;font-weight:500;padding:7px 14px}
+    .per h3 b{color:var(--gold2)}
+    .per table,.mt{width:100%;border-collapse:collapse}
+    .per th{font-size:12px;font-weight:700;color:var(--textmd);background:#e9eef6;padding:6px 4px}
+    .per td{padding:8px 4px;text-align:center;border-top:1px solid var(--border)}
+    .per .c-name{text-align:right;padding-right:10px;width:40%}
+    .per tr.course td{background:var(--even);text-align:right;padding:8px 14px;font-weight:700;color:var(--navy)}
+    .code{font-weight:500;color:var(--textmd);margin-right:5px}
+    .sec{white-space:nowrap}
+    .sec span{display:inline-block}
+    .room{font-size:15px;font-weight:700;color:var(--navy)}
+    .gen{background:var(--hi);padding:9px 14px;border-bottom:1px solid #eeddb0;font-weight:700}
+    .gen span{font-weight:500;color:#6b5210}
+    .none{padding:18px 14px;color:var(--textmd)}
+    .rsv{padding:9px 14px;border-top:1px solid var(--border);background:#eef5ea;min-height:38px}
+    .rsv.blank{display:none}
+    .empty{background:#fff;border-radius:10px;padding:36px 20px;text-align:center;color:var(--textmd);line-height:1.9}
+
+    /* TRAINER GRID */
+    .tbl-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+    .mt{min-width:1040px;font-size:13px}
+    .mt th{background:var(--navy);color:#fff;padding:8px 6px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.1)}
+    .mt th small{display:block;color:var(--gold2);font-weight:400;font-size:11px}
+    .mt tr+tr th{background:var(--navy2);color:var(--gold2);font-weight:500}
+    .mt td{padding:8px 6px;text-align:center;border:1px solid var(--border)}
     .mt tbody tr:nth-child(even){background:var(--even)}
     .mt tbody tr:hover{background:#ebf2fc}
-    .mt tbody tr.tr-hide{display:none}
-    .mt tbody tr.tr-hi{background:var(--hi)!important}
-    .mt td{padding:9px 6px;text-align:center;border-left:1px solid var(--border)}
-    td.td-id{font-weight:700;color:var(--textmd);font-size:12px;width:34px}
-    td.td-name{text-align:right;padding-right:14px;font-size:13px;font-weight:500;min-width:168px}
-    td.td-room{font-size:14px;font-weight:600;color:var(--navy2);min-width:50px;position:relative;transition:background .15s}
-    td.td-room.empty{color:#bfc5d0;font-size:12px;font-weight:400}
-    td.td-room.ca{background:rgba(196,150,42,.12)}
-    td.td-room.ca::after{content:'';position:absolute;inset:2px;border:1.5px solid rgba(196,150,42,.5);border-radius:3px}
-    td.td-tot{background:#e4edf8;font-weight:700;color:var(--navy);font-size:13px;min-width:42px}
-    .mt tfoot td{background:var(--navy)!important;color:var(--gold2);font-weight:700;border-color:rgba(255,255,255,.08)!important;padding:10px 6px}
-    .mt tfoot td.td-name{color:rgba(255,255,255,.65);font-size:12px;font-weight:500}
-    .mt tfoot td.td-tot{background:#091525!important;color:var(--gold)!important;font-size:14px}
+    .mt .td-name{text-align:right;padding-right:10px;min-width:180px}
+    .mt td.r{font-weight:700;color:var(--navy2);line-height:1.6}
+    .mt td.r.empty-c{color:#8a93a3;font-weight:400}
+    .mt .tot{background:#e4edf8;font-weight:700;color:var(--navy)}
+    .mt tfoot td{background:var(--navy);color:var(--gold2);font-weight:700;border-color:rgba(255,255,255,.1)}
+    .mt tfoot .tot{background:#091525;color:var(--gold2)}
+    .lnk{border:0;background:none;color:var(--text);font-size:13.5px;font-weight:500;cursor:pointer;text-align:right;padding:2px 0}
+    .lnk:hover{text-decoration:underline}
+    .note{color:var(--textmd);font-size:13px;padding:12px 2px 0;line-height:1.7}
 
+    /* NEXT EXAM + PERSONAL TOOLS */
+    .next{margin:10px 20px 0;padding:10px 16px;background:var(--hi);border:1px solid #eeddb0;border-radius:8px;font-size:14px;line-height:1.7}
+    .next b{color:var(--navy)}
+    .mini{border:1.5px solid var(--border);background:#fff;color:var(--navy);border-radius:7px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
+    .mini:hover{border-color:var(--gold)}
+    .tools{display:flex;gap:8px;flex-wrap:wrap}
+
+    /* INSTALL */
+    .hdr-inst{margin-top:10px;background:var(--gold2);color:var(--navy);border:0;border-radius:7px;padding:8px 18px;font-size:13.5px;font-weight:700;cursor:pointer}
+    .inst{margin:0 20px 32px;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.08);padding:20px;scroll-margin-top:110px}
+    .inst h2{font-size:19px;color:var(--navy)}
+    .inst>p{color:var(--textmd);margin:4px 0 16px;line-height:1.7}
+    .inst-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .ic{border:1.5px solid var(--border);border-radius:9px;padding:16px}
+    .ic.mine{border-color:var(--gold);order:-1}
+    .ic h3{font-size:16px;color:var(--navy);margin-bottom:10px}
+    .ic h4{font-size:14px;margin:12px 0 4px}
+    .ic ol{padding-right:20px;line-height:1.95}
+    .ic .abtn{margin-bottom:4px}
+    .qr{display:flex;gap:12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);line-height:1.7}
+    .qr svg{width:112px;height:112px;flex:none}
+    .ic:not(.mine) .go{display:none}
+
+    @media (max-width:900px){
+      .inst-g{grid-template-columns:1fr}
+      .periods{grid-template-columns:1fr}
+      .per+.per{border-right:0;border-top:2px solid var(--navy)}
+    }
+    @media (max-width:640px){
+      .ctrl-bar{position:static;padding:12px;flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+      .name-wrap{width:100%}
+      .name-inp{font-size:16px}
+      .date-btns{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+      .dbtn{flex:none}
+      .actions{align-self:stretch}
+      .abtn{flex:1;padding:10px 6px}
+      .sub-bar{padding:12px 12px 2px}
+      .tabs{width:100%}.tab{flex:1}
+      main{padding:10px 12px 24px}
+      .next{margin:10px 12px 0}.inst{margin:0 12px 24px;padding:16px;scroll-margin-top:10px}
+      .qr{display:none}
+      .mini{flex:1;padding:10px 8px}.tools{width:100%}
+    }
+
+    /* PRINT + SAVED IMAGE */
+    .shot .rsv.blank{display:block}
+    .shot .periods{grid-template-columns:1fr 1fr}
+    .shot .periods.one{grid-template-columns:1fr}
+    .shot .per+.per{border-top:0;border-right:2px solid var(--navy)}
+    .shot .ctrl-bar,.shot .tabs,.shot .tools,.shot .next,.shot .inst,.shot .hdr-inst{display:none}
+    .shot .tbl-wrap{overflow:visible}
     @media print{
-      .ctrl-bar,.res-bar,.actions{display:none!important}
-      .tbl-wrap{padding:0;overflow:visible}
-      .site-header{position:static!important}
-      body{background:#fff}
-      .mt{box-shadow:none;border-radius:0;min-width:auto}
+      .ctrl-bar,.tabs,.tools,.next,.inst,.hdr-inst{display:none!important}
+      .rsv.blank{display:block}
+      body{background:#fff;font-size:11px}
+      main,.sub-bar{padding:4px 0}
+      .site-header{padding:8px}
+      .day,.tbl-wrap{box-shadow:none;border:1px solid var(--navy);border-radius:0;overflow:visible}
+      .day{break-inside:avoid;margin-bottom:8px}
+      .periods{grid-template-columns:1fr 1fr}
+      .periods.one{grid-template-columns:1fr}
+      .per+.per{border-top:0;border-right:2px solid var(--navy)}
+      .per td,.mt td{padding:3px 4px}
+      .per tr.course td,.gen{padding:4px 10px}
+      .day-h{padding:5px 12px}.per h3{padding:4px 12px}
+      .mt{min-width:0;font-size:10.5px}
+      .mt .td-name{min-width:0}
+      .mt tr{break-inside:avoid}
+      .mt tfoot{display:table-row-group}
       *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-      @page{size:landscape;margin:6mm}
+      @page{size:A4 landscape;margin:7mm}
     }
   </style>
 </head>
 <body>
 
-<header class="site-header" id="siteHeader">
-  <div class="hdr-org">المؤسسة العامة للتدريب التقني والمهني</div>
-  <div class="hdr-col">الكلية التقنية بأبها &nbsp;•&nbsp; قسم تقنية الأعمال</div>
-  <div class="hdr-title">جدول المراقبات للاختبارات النهائية — الفصل التدريبي الثاني 1447هـ</div>
+<header class="site-header">
+  <div>
+    <div class="hdr-org">المؤسسة العامة للتدريب التقني والمهني</div>
+    <div class="hdr-col">الكلية التقنية بأبها &nbsp;•&nbsp; قسم تقنيات الأعمال</div>
+    <h1 class="hdr-title">جدول قاعات ولجان الاختبارات النهائية — الفصل التدريبي الأول 1448<span>هـ</span></h1>
+    <div class="hdr-sub">التدريب الصباحي، من 15/7/1448<span>هـ</span> إلى 25/7/1448<span>هـ</span></div>
+    <button type="button" class="hdr-inst" id="hdrInst">⬇ تثبيت التطبيق</button>
+  </div>
 </header>
 
-<div class="ctrl-bar" id="ctrlBar">
+<div class="ctrl-bar">
   <div class="cg">
-    <div class="clabel">🔍 البحث بالاسم</div>
+    <label class="clabel" for="nameInp">🔍 البحث</label>
     <div class="name-wrap">
-      <input type="text" class="name-inp" id="nameInp" placeholder="اكتب حرفاً أو اسم المدرب…" autocomplete="off">
-      <span class="name-clear" id="nameClear" title="مسح">✕</span>
-      <div class="ac-drop" id="acDrop"></div>
+      <input type="text" class="name-inp" id="nameInp" placeholder="اسم المدرب أو الشعبة أو المقرر أو القاعة" autocomplete="off">
+      <button type="button" class="name-clear" id="nameClear" aria-label="مسح البحث" hidden>✕</button>
+      <div class="ac-drop" id="acDrop" hidden></div>
     </div>
   </div>
   <div class="cg dg">
     <div class="clabel">📅 التصفية بالتاريخ</div>
-    <div class="date-btns" id="dateBtns">
-      <button class="dbtn d-all" data-di="-1">الكل</button>
-    </div>
+    <div class="date-btns" id="dateBtns"></div>
   </div>
   <div class="actions">
-    <button class="abtn abtn-print" onclick="window.print()">🖨 طباعة</button>
-    <button class="abtn abtn-img" id="imgBtn">📸 حفظ صورة</button>
+    <button type="button" class="abtn" id="shareBtn">🔗 مشاركة</button>
+    <button type="button" class="abtn" onclick="window.print()">🖨 طباعة</button>
+    <button type="button" class="abtn abtn-img" id="imgBtn">📸 حفظ صورة</button>
   </div>
 </div>
-<div class="res-bar" id="resBar"></div>
 
-<div class="tbl-wrap">
-  <table class="mt" id="mainTbl">
-    <thead>
-      <tr id="hdr1">
-        <th class="hf" rowspan="2">م</th>
-        <th class="hf" rowspan="2" style="text-align:right;padding-right:14px;min-width:168px">اسم المدرب</th>
-        <!-- injected -->
-        <th class="hf" rowspan="2" style="min-width:42px">المجموع</th>
-      </tr>
-      <tr id="hdr2"><!-- injected --></tr>
-    </thead>
-    <tbody id="tBody"></tbody>
-    <tfoot id="tFoot"></tfoot>
-  </table>
+<div class="sub-bar">
+  <div class="tabs">
+    <button type="button" class="tab" data-v="days">جدول اللجان</button>
+    <button type="button" class="tab" data-v="grid">حسب المدرب</button>
+  </div>
+  <div class="res-bar" id="resBar" aria-live="polite"></div>
+  <div class="tools">
+    <button type="button" class="mini" id="myBtn" hidden></button>
+    <button type="button" class="mini" id="saveBtn" hidden></button>
+    <button type="button" class="mini" id="icsBtn" hidden>📆 إضافة إلى التقويم</button>
+  </div>
 </div>
+<div class="next" id="next" hidden></div>
+
+<main id="main"></main>
+
+<section class="inst" id="inst">
+  <h2>تثبيت التطبيق على الجوال والكمبيوتر</h2>
+  <p>بعد التثبيت تفتحه من أيقونته كأي تطبيق، ويعمل دون إنترنت، ويتحدّث وحده عند الاتصال.</p>
+  <div class="inst-g">
+    <div class="ic" id="icM">
+      <h3>📱 للجوال</h3>
+      <button type="button" class="abtn abtn-img go" hidden>⬇ ثبّت الآن</button>
+      <h4>آيفون وآيباد</h4>
+      <ol><li>افتح الرابط في متصفح Safari.</li><li>اضغط زر المشاركة (مربع يخرج منه سهم إلى أعلى).</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>
+      <h4>أندرويد</h4>
+      <ol><li>افتح الرابط في متصفح Chrome.</li><li>اضغط قائمة النقاط الثلاث ⋮.</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol>
+      <div class="qr"><svg role="img" aria-label="رمز يفتح التطبيق على الجوال" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" class="segno"><g transform="scale(4)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0c1e2d" d="M2 2.5h7m3 0h1m1 0h1m5 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m5 0h1m2 0h1m2 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h7m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h5m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m4 0h2m2 0h1m2 0h1m5 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m3 0h1m2 0h6m-25 1h1m1 0h5m4 0h1m1 0h2m2 0h4m1 0h1m3 0h5m-31 1h3m1 0h2m1 0h5m1 0h1m2 0h5m2 0h1m2 0h2m1 0h2m-30 1h3m2 0h4m1 0h1m1 0h5m2 0h1m1 0h1m5 0h1m1 0h2m-32 1h1m1 0h1m4 0h1m5 0h1m1 0h5m1 0h1m1 0h2m1 0h1m1 0h5m-29 1h1m1 0h1m1 0h2m4 0h3m5 0h1m1 0h2m1 0h3m1 0h2m-33 1h1m1 0h3m3 0h5m2 0h1m1 0h3m3 0h1m2 0h1m2 0h1m1 0h2m-31 1h5m1 0h1m1 0h3m1 0h4m2 0h3m2 0h2m2 0h3m-32 1h1m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h4m1 0h3m1 0h2m-29 1h7m1 0h2m1 0h5m1 0h2m1 0h2m1 0h1m1 0h2m3 0h1m-33 1h2m5 0h2m1 0h1m5 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h10m1 0h4m2 0h1m1 0h3m4 0h2m1 0h1m-31 1h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h1m4 0h2m2 0h2m1 0h6m-33 1h2m4 0h1m3 0h1m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m2 0h2m1 0h2m-33 1h1m2 0h2m2 0h1m1 0h1m1 0h2m2 0h2m2 0h5m1 0h2m2 0h1m2 0h1m-33 1h1m1 0h1m1 0h1m1 0h1m10 0h1m3 0h1m4 0h1m2 0h1m1 0h1m-32 1h1m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h7m1 0h2m-31 1h1m2 0h2m1 0h2m2 0h1m1 0h1m4 0h1m4 0h1m1 0h6m1 0h1m-24 1h2m2 0h1m3 0h4m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m5 0h4m1 0h1m2 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h4m2 0h6m1 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m3 0h1m1 0h1m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m3 0h1m1 0h5m1 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m2 0h1m2 0h2m-28 1h1m5 0h1m2 0h1m4 0h2m4 0h6m2 0h3m-31 1h7m1 0h2m3 0h5m2 0h1m1 0h3m2 0h1m3 0h1"/></g></svg><span>لفتحه على جوالك من الكمبيوتر، وجّه كاميرا الجوال إلى هذا الرمز.</span></div>
+    </div>
+    <div class="ic" id="icD">
+      <h3>💻 للكمبيوتر</h3>
+      <button type="button" class="abtn abtn-img go" hidden>⬇ ثبّت الآن</button>
+      <h4>Chrome أو Edge (ويندوز وماك)</h4>
+      <ol><li>افتح الرابط في المتصفح.</li><li>اضغط أيقونة التثبيت في طرف شريط العنوان.</li><li>اضغط «تثبيت».</li></ol>
+      <h4>Safari (ماك)</h4>
+      <ol><li>افتح قائمة «ملف».</li><li>اختر «إضافة إلى Dock» ثم «إضافة».</li></ol>
+    </div>
+  </div>
+</section>
 
 <script>
-/* ── DATA ─────────────────────────────────────────────────────── */
+/* ── البيانات ──────────────────────────────────────────────────────
+   كل يوم فيه فترتان p:[الأولى، الثانية]، وفي كل فترة:
+     gen     : مقرر يُختبر في مبنى الدراسات العامة (14)
+     reserve : أسماء الاحتياط (فارغة في الملف؛ اكتبها هنا بين علامتي التنصيص فتظهر)
+     courses : [اسم المقرر، رمزه، لجانه]
+   وكل لجنة: [الشعبة، عدد المتدربين، رقم اللجنة، القاعة، مدرب الشعبة]
+   والشعبتان أو المدربان في لجنة واحدة يفصل بينهما " / "            */
+const PERIODS = [['الفترة الأولى','8:00 صباحًا'],['الفترة الثانية','10:30 صباحًا']];
+const DAYS = [
+  {day:'الخميس', hj:'15/7/1448', iso:'2026-12-24', p:[
+    {gen:'', reserve:'', courses:[
+      ['مبادئ إدارة الأعمال','ادار101',[
+        ['60274',34,1,301,'عبدالله سعد العسيري'],
+        ['60265',31,2,302,'علي أحمد المغيدي'],
+        ['60268',29,3,303,'حسن مانع آل عمير'],
+        ['60269',30,4,304,'محمد علي عسيري'],
+        ['60286',30,5,305,'عبدالله سعد العسيري'],
+        ['60398',30,6,306,'ناصر علي آل مانع'],
+        ['60281',25,7,308,'عبدالله سعد العسيري'],
+        ['60294',25,8,309,'عبدالله سعد العسيري'],
+        ['60263',26,9,310,'حسن مانع آل عمير'],
+        ['60401',22,10,311,'علي أحمد المغيدي']]],
+      ['موضوعات مختارة','ادار285',[
+        ['60301',28,11,312,'محمد علي عسيري'],
+        ['60378 / 60393',28,12,313,'محمد علي عسيري']]]]},
+    {gen:'', reserve:'', courses:[
+      ['إدارة الجودة الشاملة','ادار271',[
+        ['60392',30,1,301,'عبدالرحمن عبدالله الرعيني'],
+        ['60306',26,2,302,'عبدالرحمن عبدالله الرعيني'],
+        ['60374',22,3,303,'عبدالرحمن عبدالله الرعيني'],
+        ['60298',22,4,304,'عبدالرحمن عبدالله الرعيني']]],
+      ['ريادة الأعمال في المجال المالي','رياد266',[
+        ['60453',31,5,305,'عبدالله يحيى آل فائع'],
+        ['60457',22,6,306,'عبدالله يحيى آل فائع']]]]}]},
 
-// 7 dates, 4 of them have 2 periods (الأولى+الثانية)
-// Each date entry has: day, date, cols[] = indices into trainer.r[] array
-const DATES = [
-  {day:'الأحد',    dd:'21/12/1447', cols:[0,1],  periods:['الأولى','الثانية']},
-  {day:'الإثنين', dd:'22/12/1447', cols:[2],    periods:['الأولى']},
-  {day:'الثلاثاء',dd:'23/12/1447', cols:[3],    periods:['الأولى']},
-  {day:'الأربعاء',dd:'24/12/1447', cols:[4,5],  periods:['الأولى','الثانية']},
-  {day:'الخميس',  dd:'25/12/1447', cols:[6,7],  periods:['الأولى','الثانية']},
-  {day:'الأحد',   dd:'28/12/1447', cols:[8,9],  periods:['الأولى','الثانية']},
-  {day:'الإثنين', dd:'29/12/1447', cols:[10],   periods:['الأولى']},
+  {day:'الأحد', hj:'18/7/1448', iso:'2026-12-27', p:[
+    {gen:'', reserve:'', courses:[
+      ['مبادئ المحاسبة','محسب101',[
+        ['60279',28,1,301,'حسن أحمد السيد'],
+        ['60291',28,2,302,'حسن أحمد السيد'],
+        ['60288',26,3,303,'حسن أحمد السيد'],
+        ['60406 / 60273',34,4,304,'حسن أحمد السيد / علي محمد عسيري'],
+        ['75744',22,5,305,'عبدالعزيز عبدالله حرمل']]],
+      ['محاسبة متوسطة (1)','محسب111',[
+        ['60296',21,6,306,'خالد عبدالله آل محمد بن سعيد'],
+        ['60302 / 60304',31,7,308,'خالد عبدالله آل محمد بن سعيد']]],
+      ['محاسبة متوسطة (2)','محسب212',[
+        ['60333 / 60326',31,8,309,'علي محمد عسيري'],
+        ['60316',13,9,310,'علي محمد عسيري']]],
+      ['موضوعات مختارة','محسب285',[
+        ['60338',19,10,311,'علي محمد آل موسى'],
+        ['60343',19,11,312,'علي محمد آل موسى']]]]},
+    {gen:['رياضيات','رياض101'], reserve:'', courses:[
+      ['إدارة الموارد البشرية','ادار231',[
+        ['60364',23,1,301,'عضوان سعيد الأحمري'],
+        ['60359',23,2,302,'عضوان سعيد الأحمري'],
+        ['69183',24,3,303,'عضوان سعيد الأحمري']]],
+      ['مراجعة','محسب266',[
+        ['60347',23,4,304,'الحسين سالم آل عثمان'],
+        ['60346',20,5,305,'عبدالعزيز هادي القحطاني']]]]}]},
+
+  {day:'الاثنين', hj:'19/7/1448', iso:'2026-12-28', p:[
+    {gen:['لغة إنجليزية','انجل113'], reserve:'', courses:[]},
+    {gen:['لغة إنجليزية','انجل111'], reserve:'', courses:[
+      ['إدارة الوقت','ادار241',[
+        ['60295 / 60376',35,1,301,'تركي أحمد عسيري'],
+        ['60353',12,2,302,'تركي أحمد عسيري']]],
+      ['محاسبة منشآت مالية','محسب251',[
+        ['60317',28,3,303,'عبدالسلام عبدالله القحطاني'],
+        ['60322',25,4,304,'عبدالسلام عبدالله القحطاني'],
+        ['69184',22,5,305,'عبدالسلام عبدالله القحطاني']]]]}]},
+
+  {day:'الثلاثاء', hj:'20/7/1448', iso:'2026-12-29', p:[
+    {gen:'', reserve:'', courses:[
+      ['مقدمة في الإحصاء','احصا101',[
+        ['61080',33,1,301,'خالد مداوي القحطاني'],
+        ['61044',25,2,302,'خالد مداوي القحطاني'],
+        ['61050',26,3,303,'خالد مداوي القحطاني'],
+        ['61041',25,4,304,'خالد مداوي القحطاني'],
+        ['61045',25,5,305,'خالد مداوي القحطاني'],
+        ['61057',24,6,306,'خالد مداوي القحطاني'],
+        ['61073',19,7,308,'خالد مداوي القحطاني']]]]},
+    {gen:['ثقافة إسلامية','اسلم101'], reserve:'', courses:[]}]},
+
+  {day:'الأربعاء', hj:'21/7/1448', iso:'2026-12-30', p:[
+    {gen:'', reserve:'', courses:[
+      ['أساسيات ريادة الأعمال','رياد101',[
+        ['61157',24,1,301,'الحسين سالم آل عثمان'],
+        ['61151',20,2,302,'محمد علي عسيري'],
+        ['61152 / 61154',34,3,303,'تركي أحمد عسيري'],
+        ['61153',21,4,304,'محمد علي عسيري'],
+        ['61156 / 61158',33,5,305,'الحسين سالم آل عثمان / عبدالسلام عبدالله القحطاني']]],
+      ['محاسبة الزكاة والدخل','محسب261',[
+        ['60340 / 60334',27,6,306,'الحسين سالم آل عثمان']]],
+      ['ريادة الأعمال في مجال الإدارة','رياد262',[
+        ['60449',29,7,308,'حسن مانع آل عمير'],
+        ['60447',24,8,309,'حسن مانع آل عمير'],
+        ['60451',24,9,310,'حسن مانع آل عمير']]]]},
+    {gen:['كتابة فنية','عربي101'], reserve:'', courses:[
+      ['إدارة وتقنيات المكاتب','ادار121',[
+        ['60383',27,1,301,'عبدالرحمن سعيد آل حمحوم'],
+        ['60287',23,2,302,'عبدالرحمن سعيد آل حمحوم'],
+        ['60314',22,3,303,'ناصر علي آل مانع'],
+        ['60367',19,4,304,'عبدالرحمن سعيد آل حمحوم']]]]}]},
+
+  {day:'الخميس', hj:'22/7/1448', iso:'2026-12-31', p:[
+    {gen:'', reserve:'', courses:[
+      ['إجراءات السكرتارية','ادار222',[
+        ['60285',24,1,301,'إبراهيم سعيد الشهراني'],
+        ['60354',22,2,302,'إبراهيم سعيد الشهراني'],
+        ['60375',22,3,303,'إبراهيم سعيد الشهراني'],
+        ['60371',20,4,304,'إبراهيم سعيد الشهراني']]],
+      ['محاسبة تكاليف','محسب241',[
+        ['60330',21,5,305,'كليب أحمد الزهراني'],
+        ['69188 / 60313',34,6,306,'كليب أحمد الزهراني']]],
+      ['المحاسبة باللغة الإنجليزية','محسب275',[
+        ['60339',20,7,308,'علي محمد آل موسى'],
+        ['60336',19,8,309,'علي محمد آل موسى']]]]},
+    {gen:'', reserve:'', courses:[
+      ['الاتصالات الإدارية','ادار111',[
+        ['60271',29,1,301,'يحيى محمد عسيري'],
+        ['60365',22,2,302,'عبدالرحمن عبدالله الرعيني'],
+        ['60379',22,3,303,'يحيى محمد عسيري'],
+        ['60310',21,4,304,'يحيى محمد عسيري']]],
+      ['محاسبة حكومية','محسب131',[
+        ['60297',21,5,305,'عبدالله سعيد القحطاني'],
+        ['60303',20,6,306,'عبدالله سعيد القحطاني'],
+        ['60466',15,7,308,'عبدالله سعيد القحطاني']]]]}]},
+
+  {day:'الأحد', hj:'25/7/1448', iso:'2027-01-03', p:[
+    {gen:'', reserve:'', courses:[
+      ['مقدمة في الاقتصاد','اقصد101',[
+        ['60266',30,1,301,'ظافر عبدالله الشهري'],
+        ['60278',30,2,302,'ظافر عبدالله الشهري'],
+        ['60284',29,3,303,'ظافر عبدالله الشهري'],
+        ['60276',28,4,304,'ظافر عبدالله الشهري'],
+        ['60399',28,5,305,'سعيد عبدالرحمن الشهري'],
+        ['60264',28,6,306,'ظافر عبدالله الشهري'],
+        ['60270',27,7,308,'سعيد عبدالرحمن الشهري'],
+        ['60290',27,8,309,'سعيد عبدالرحمن الشهري'],
+        ['60267',26,9,310,'ظافر عبدالله الشهري'],
+        ['60405 / 60404',31,10,311,'سعيد عبدالرحمن الشهري'],
+        ['60403',12,11,312,'سعيد عبدالرحمن الشهري']]]]},
+    {gen:['سلوك وظيفي','اسلك201'], reserve:'', courses:[]}]}
 ];
 
-// 11 room columns per trainer (indices 0-10), mapped to date-periods above
-const TRAINERS = [
-  {id:1,  name:'تركي أحمد عسيري',            r:['306','','301','','301','','','','308','301','302']},
-  {id:2,  name:'خالد مداوي القحطاني',         r:['301','','308','','302','','','','311','306','304']},
-  {id:3,  name:'سعيد عبدالرحمن الشهري',      r:['305','','','304','','','303','','311','302','304']},
-  {id:4,  name:'علي محمد آل موسى',            r:['302','304','302','','304','','','','310','309','']},
-  {id:5,  name:'عبدالله سعد العسيري',         r:['308','','302','','303','','','','310','303','305']},
-  {id:6,  name:'محمد جبران آل سفران',         r:['303','','303','','304','','301','','301','','']},
-  {id:7,  name:'خالد عبدالله السرحاني',       r:['311','','303','','','301','','301','309','310','']},
-  {id:8,  name:'عضوان سعيد الأحمري',          r:['304','304','304','','305','','','','308','304','']},
-  {id:9,  name:'إبراهيم سعيد الشهراني',      r:['309','','','302','','','302','','305','310','305']},
-  {id:10, name:'محمد علي عسيري',              r:['301','303','','304','','','302','','306','311','']},
-  {id:11, name:'عبدالعزيز عبدالله حرمل',     r:['306','','304','309','','','301','','306','311','']},
-  {id:12, name:'ظافر سعيد آل صنيج',          r:['302','','305','','302','','','','305','312','']},
-  {id:13, name:'علي محمد عسيري',              r:['308','302','','308','','','303','','304','301','']},
-  {id:14, name:'حسن مانع آل عمير',           r:['305','306','','308','303','','','','304','','302']},
-  {id:15, name:'ناصر علي آل مانع',           r:['309','','301','306','','','304','','303','','']},
-  {id:16, name:'ظافر عبدالله الشهري',        r:['303','306','','301','','','304','','303','312','']},
-  {id:17, name:'الحسين سالم آل عثمان',       r:['310','305','','305','','','305','','','303','']},
-  {id:18, name:'حسن أحمد السيد',             r:['','','306','305','','301','305','302','','','303']},
-  {id:19, name:'عبدالرحمن عبدالله الرعيني',  r:['304','','306','303','305','','','','302','308','']},
-  {id:20, name:'كليب أحمد الزهراني',         r:['311','305','','','301','','','','302','302','301']},
-  {id:21, name:'عبدالله صالح آل قبيل',       r:['312','302','','303','','','306','','309','308','']},
-  {id:22, name:'عبدالرحمن سعيد آل حمحوم',   r:['312','301','','302','','','306','','','304','']},
-  {id:23, name:'عبدالسلام مسفر القحطاني',    r:['313','303','308','','','302','','','','305','']},
-  {id:24, name:'عبدالله يحيى آل فائع',       r:['310','','','309','','','','302','','305','303']},
-  {id:25, name:'يحيى محمد عسيري',             r:['313','','','306','','','','301','301','306','301']},
-  {id:26, name:'عبدالعزيز هادي القحطاني',    r:['','301','305','301','','302','','','','309','']},
-];
+/* ── أدوات ────────────────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// توحيد الهمزات والتاء المربوطة والألف المقصورة والأرقام الهندية لأجل البحث
+const norm = s => s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/عبد ال/g,'عبدال').replace(/\s+/g,' ').trim();
+const gDate = iso => { const [y,m,d]=iso.split('-'); return `${+d}/${+m}/${y}م`; };
+// تمييز العدد: 1 لجنة واحدة، 2 لجنتان، 3–10 لجان، 11 فأكثر لجنة
+const cnt = (n,one,two,few,many) => n===1?one : n===2?two : (n%100>=3&&n%100<=10)?`${n} ${few}` : `${n} ${many}`;
+const nCom = n => cnt(n,'لجنة واحدة','لجنتان','لجان','لجنة');
+const nDay = n => cnt(n,'يوم واحد','يومان','أيام','يومًا');
+const nStu = n => cnt(n,'متدرب واحد','متدربان','متدربين',n%100>=11?'متدربًا':'متدرب');
 
-/* ── STATE ────────────────────────────────────────────────────── */
-let activeDi = -1; // active date index (-1 = all)
-let nameQ    = '';
+// قائمة مسطحة باللجان
+const ROWS = [];
+DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>p.courses.forEach(([course,code,list])=>
+  list.forEach(([sec,n,com,room,tr])=>ROWS.push({di,pi,course,code,sec,n,com,room,trs:tr.split(' / ')})))));
+const TRAINERS = [...new Set(ROWS.flatMap(r=>r.trs))].sort((a,b)=>a.localeCompare(b,'ar'));
+// التوقيت دائمًا بتوقيت السعودية مهما كان توقيت الجهاز
+const START = ['08:00','10:30'];
+const startOf = (di,pi) => new Date(`${DAYS[di].iso}T${START[pi]}:00+03:00`);
+const ksaDay = ms => new Date(ms+3*36e5).toISOString().slice(0,10);
+const TODAY = ksaDay(Date.now());
+const store = { get(){try{return localStorage.getItem('lijan-my')||''}catch(e){return ''}},
+                set(v){try{v?localStorage.setItem('lijan-my',v):localStorage.removeItem('lijan-my')}catch(e){}} };
+let my = store.get(); if(!TRAINERS.includes(my)) my='';
 
-/* ── BUILD HEADERS ────────────────────────────────────────────── */
-(function(){
-  const r1   = document.getElementById('hdr1');
-  const r2   = document.getElementById('hdr2');
-  const btns = document.getElementById('dateBtns');
-  const last = r1.lastElementChild;
-
-  DATES.forEach((d, di) => {
-    const span = d.cols.length;
-
-    // Row 1: date name (colspan if 2 periods)
-    const t1 = document.createElement('th');
-    t1.id = `h1d${di}`;
-    if (span > 1) t1.colSpan = span;
-    t1.innerHTML = `${d.day}<br><span style="color:var(--gold2);font-size:10.5px;font-weight:400">${d.dd}</span>`;
-    r1.insertBefore(t1, last);
-
-    // Row 2: period labels
-    d.periods.forEach((p, pi) => {
-      const t2 = document.createElement('th');
-      t2.id = `h2c${d.cols[pi]}`;
-      t2.textContent = p;
-      r2.appendChild(t2);
-    });
-
-    // Date filter button
-    const btn = document.createElement('button');
-    btn.className = 'dbtn';
-    btn.dataset.di = di;
-    btn.innerHTML = `${d.day}<br><small style="font-size:10px;opacity:.8">${d.dd}</small>`;
-    btn.addEventListener('click', () => setDate(di));
-    btns.appendChild(btn);
-  });
-
-  document.querySelector('[data-di="-1"]').addEventListener('click', () => setDate(-1));
-})();
-
-/* ── BUILD ROWS ───────────────────────────────────────────────── */
-(function(){
-  const tbody = document.getElementById('tBody');
-  TRAINERS.forEach(t => {
-    const tr = document.createElement('tr');
-    tr.id = `tr_${t.id}`;
-    tr.dataset.name = t.name;
-    const total = t.r.filter(v => v !== '').length;
-
-    let html = `<td class="td-id">${t.id}</td>`;
-    html += `<td class="td-name"><span class="nm">${esc(t.name)}</span></td>`;
-    t.r.forEach((rm, ci) => {
-      const emp = rm === '';
-      html += `<td class="td-room${emp?' empty':''}" data-ci="${ci}">${emp?'—':rm}</td>`;
-    });
-    html += `<td class="td-tot">${total}</td>`;
-    tr.innerHTML = html;
-    tbody.appendChild(tr);
-  });
-})();
-
-/* ── BUILD FOOTER ─────────────────────────────────────────────── */
-(function(){
-  const tr = document.createElement('tr');
-  // column totals
-  const totals = Array.from({length:11}, (_,i) => TRAINERS.filter(t => t.r[i] !== '').length);
-  let html = `<td class="td-id"></td><td class="td-name">مجموع اللجان</td>`;
-  totals.forEach(c => html += `<td class="td-room">${c}</td>`);
-  html += `<td class="td-tot">148</td>`;
-  tr.innerHTML = html;
-  document.getElementById('tFoot').appendChild(tr);
-})();
-
-/* ── DATE FILTER ──────────────────────────────────────────────── */
-function setDate(di) {
-  activeDi = di;
-  const d = di >= 0 ? DATES[di] : null;
-
-  // Buttons
-  document.querySelectorAll('.dbtn').forEach(b => {
-    const bdi = parseInt(b.dataset.di);
-    b.classList.remove('d-active','d-all');
-    if (bdi === di) b.classList.add(di === -1 ? 'd-all' : 'd-active');
-  });
-
-  // Header highlight
-  DATES.forEach((dd, i) => {
-    const on = i === di;
-    const t1 = document.getElementById(`h1d${i}`);
-    if (t1) t1.classList.toggle('col-act', on);
-    dd.cols.forEach(ci => {
-      const t2 = document.getElementById(`h2c${ci}`);
-      if (t2) t2.classList.toggle('col-act', on);
-    });
-  });
-
-  // Cell highlight
-  document.querySelectorAll('[data-ci]').forEach(td => {
-    const ci = +td.dataset.ci;
-    const on = d ? d.cols.includes(ci) : false;
-    td.classList.toggle('ca', on);
-  });
-
-  applyFilters();
+/* ── الحالة (تُحفظ في الرابط ليُشارَك كما هو) ─────────────────── */
+let q='', day=-1, view='days';
+function readHash(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  q=h.get('q')||''; view=h.get('v')==='grid'?'grid':'days';
+  const i=DAYS.findIndex(d=>d.iso===h.get('d')); day=i;
+}
+function writeHash(){
+  const h=new URLSearchParams();
+  if(q.trim())h.set('q',q.trim());
+  if(day>=0)h.set('d',DAYS[day].iso);
+  if(view==='grid')h.set('v','grid');
+  try{history.replaceState(null,'',h.toString()?'#'+h:location.pathname+location.search)}catch(e){}
 }
 
-/* ── FILTERS ──────────────────────────────────────────────────── */
-function wordMatch(name, q) {
-  if (!q) return true;
-  if (name.startsWith(q)) return true;
-  return name.split(' ').some(w =>
-    w.startsWith(q) ||
-    (w.startsWith('ال') && w.slice(2).startsWith(q)) ||
-    (w.startsWith('آل') && w.slice(2).startsWith(q))
-  );
+/* ── المطابقة ─────────────────────────────────────────────────── */
+// يطابق من أول أي كلمة في الاسم وبالترتيب، فلا يختلط "محمد علي عسيري" بـ"علي محمد عسيري"
+function nameMatch(name,nq){
+  const w=norm(name).split(' ');
+  return w.some((_,i)=>{
+    const s=w.slice(i).join(' ');
+    return s.startsWith(nq)||(s.startsWith('ال')&&s.slice(2).trim().startsWith(nq));
+  });
+}
+const courseMatch=(c,code,nq)=>{ const k=norm(code), s=nq.replace(/ /g,'');
+  return nameMatch(c,nq)||k.startsWith(s); };
+function rowMatch(r,nq){
+  if(!nq)return true;
+  if(/^\d+$/.test(nq)) return nq.length<=3 ? String(r.room).startsWith(nq) : r.sec.split(' / ').some(s=>s.startsWith(nq));
+  return r.trs.some(t=>nameMatch(t,nq))||courseMatch(r.course,r.code,nq);
 }
 
-function applyFilters() {
-  const q = nameQ.trim();
-  const d = activeDi >= 0 ? DATES[activeDi] : null;
-  let shown = 0;
-
-  TRAINERS.forEach(t => {
-    const nmOk  = wordMatch(t.name, q);
-    const dtOk  = !d || d.cols.some(ci => t.r[ci] !== '');
-    const vis   = nmOk && dtOk;
-
-    const tr = document.getElementById(`tr_${t.id}`);
-    tr.classList.toggle('tr-hide', !vis);
-    tr.classList.toggle('tr-hi',   vis && !!d);
-    if (vis) shown++;
-
-    // highlight match in name
-    const span = tr.querySelector('.nm');
-    if (span) {
-      if (q && vis) {
-        const idx = t.name.indexOf(q);
-        if (idx >= 0) {
-          span.innerHTML =
-            esc(t.name.slice(0, idx)) +
-            `<strong style="color:var(--navy);text-decoration:underline">${esc(t.name.slice(idx, idx+q.length))}</strong>` +
-            esc(t.name.slice(idx+q.length));
-        } else {
-          span.textContent = t.name;
-        }
-      } else {
-        span.textContent = t.name;
-      }
-    }
-  });
-
-  const bar = document.getElementById('resBar');
-  if (q || activeDi >= 0) {
-    const di = activeDi >= 0 ? ` — ${DATES[activeDi].day} ${DATES[activeDi].dd}` : '';
-    bar.textContent = `عرض ${shown} مدرباً من أصل ${TRAINERS.length}${di}`;
-  } else {
-    bar.textContent = '';
-  }
+/* ── العرض: جدول اللجان ───────────────────────────────────────── */
+const secHtml = s => s.split(' / ').map(x=>`<span>${x}</span>`).join(' / ');
+// الحروف والأرقام في وسمين منفصلين لأن أداة حفظ الصورة تقطّع حروف الكلمة المختلطة بالأرقام
+const codeHtml = c => `<span class="code">(<span>${c.replace(/\d+/,'')}</span><span>${c.replace(/\D+/,'')}</span>)</span>`;
+function daysHtml(hits,nq){
+  return DAYS.map((d,di)=>{
+    if(day>=0&&di!==day)return '';
+    const pers=d.p.map((p,pi)=>{
+      const rows=hits.filter(r=>r.di===di&&r.pi===pi);
+      const gen=p.gen&&(!nq||courseMatch(p.gen[0],p.gen[1],nq));
+      if(nq&&!rows.length&&!gen)return '';
+      let last='',body='';
+      rows.forEach(r=>{
+        if(r.code!==last){last=r.code;body+=`<tr class="course"><td colspan="5">${esc(r.course)}${codeHtml(r.code)}</td></tr>`;}
+        body+=`<tr><td class="sec">${secHtml(r.sec)}</td><td>${r.n}</td><td>${r.com}</td><td class="room">${r.room}</td><td class="c-name">${r.trs.map(esc).join(' /<br>')}</td></tr>`;
+      });
+      return `<section class="per"><h3><b>${PERIODS[pi][0]}</b> — ${PERIODS[pi][1]}</h3>`
+        +(gen?`<div class="gen">${esc(p.gen[0])}${codeHtml(p.gen[1])} <span>— مبنى الدراسات العامة (14)</span></div>`:'')
+        +(body?`<table><thead><tr><th>الشعبة</th><th>المتدربون</th><th>اللجنة</th><th>القاعة</th><th class="c-name">مدرب الشعبة</th></tr></thead><tbody>${body}</tbody></table>`
+              :(gen?'':'<div class="none">لا توجد اختبارات في هذه الفترة.</div>'))
+        +(nq?'':`<div class="rsv${p.reserve?'':' blank'}"><b>الاحتياط:</b> ${esc(p.reserve)}</div>`)
+        +`</section>`;
+    }).filter(Boolean);
+    if(!pers.length)return '';
+    return `<article class="day"><div class="day-h"><h2>${d.day}</h2><span class="hj">${d.hj}<span>هـ</span></span><span class="gr">${gDate(d.iso)}</span>${d.iso===TODAY?'<span class="today">اليوم</span>':''}</div>
+      <div class="periods${pers.length===1?' one':''}">${pers.join('')}</div></article>`;
+  }).join('');
 }
 
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+/* ── العرض: حسب المدرب ────────────────────────────────────────── */
+function gridHtml(hits,nq){
+  const byName=nq&&TRAINERS.some(t=>nameMatch(t,nq))&&!/^\d+$/.test(nq);
+  const names=TRAINERS.filter(t=>hits.some(r=>r.trs.includes(t))&&(!byName||nameMatch(t,nq)));
+  if(!names.length)return '';
+  const use=hits.filter(r=>r.trs.some(t=>names.includes(t)));
+  const cols=[];
+  DAYS.forEach((d,di)=>{ if(day<0||day===di) d.p.forEach((p,pi)=>{ if(p.courses.length)cols.push([di,pi]); }); });
+  const h1=DAYS.map((d,di)=>{const n=cols.filter(c=>c[0]===di).length;return n?`<th colspan="${n}">${d.day}<small>${d.hj}</small></th>`:''}).join('');
+  const h2=cols.map(([,pi])=>`<th>${pi?'الثانية':'الأولى'}</th>`).join('');
+  const body=names.map((t,i)=>{
+    const mine=use.filter(r=>r.trs.includes(t));
+    return `<tr><td>${i+1}</td><td class="td-name"><button type="button" class="lnk" data-t="${esc(t)}" title="عرض لجانه">${esc(t)}</button></td>`
+      +cols.map(([di,pi])=>{const x=mine.filter(r=>r.di===di&&r.pi===pi).map(r=>r.room);return x.length?`<td class="r">${x.join('، ')}</td>`:'<td class="r empty-c">—</td>'}).join('')
+      +`<td class="tot">${mine.length}</td></tr>`;
+  }).join('');
+  const foot=cols.map(([di,pi])=>`<td>${use.filter(r=>r.di===di&&r.pi===pi).length}</td>`).join('');
+  return `<div class="tbl-wrap"><table class="mt"><thead><tr><th rowspan="2">م</th><th rowspan="2" class="td-name">مدرب الشعبة</th>${h1}<th rowspan="2">المجموع</th></tr><tr>${h2}</tr></thead>
+    <tbody>${body}</tbody><tfoot><tr><td></td><td class="td-name">عدد اللجان</td>${foot}<td class="tot">${use.length}</td></tr></tfoot></table></div>
+    <p class="note">الأرقام قاعات شُعب المدرب، وليست تكليفات مراقبة. واللجنة المشتركة بين مدربَين تظهر عند كليهما، وتُحسب مرة واحدة في صف «عدد اللجان».</p>`;
+}
 
-/* ── AUTOCOMPLETE ─────────────────────────────────────────────── */
-(function(){
-  const inp  = document.getElementById('nameInp');
-  const drop = document.getElementById('acDrop');
-  const clr  = document.getElementById('nameClear');
-  let si = -1;
+/* ── الرسم ────────────────────────────────────────────────────── */
+function render(){
+  const nq=norm(q);
+  const hits=ROWS.filter(r=>(day<0||r.di===day)&&rowMatch(r,nq));
+  $('main').innerHTML=(view==='grid'?gridHtml(hits,nq):daysHtml(hits,nq))
+    ||`<div class="empty">لا توجد نتائج${q.trim()?` لـ«${esc(q.trim())}»`:''}${day>=0?` يوم ${DAYS[day].day} ${DAYS[day].hj}<span>هـ</span>`:''}.<br>جرّب كلمة أخرى، أو اختر «الكل» من التواريخ.</div>`;
+  const days=new Set(hits.map(r=>r.di)).size, stu=hits.reduce((a,r)=>a+r.n,0);
+  $('resBar').innerHTML=hits.length
+    ? `${nq?`«${esc(q.trim())}»: `:''}<b>${nCom(hits.length)}</b>${day<0?` في ${days===2?'يومين':nDay(days)}`:` يوم ${DAYS[day].day} ${DAYS[day].hj}<span>هـ</span>`}، و<b>${nStu(stu)}</b>` : '';
+  document.querySelectorAll('.dbtn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.di===day));
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  $('nameClear').hidden=!q;
+  const exact=TRAINERS.find(t=>t===q.trim());
+  $('myBtn').hidden=!my||exact===my; $('myBtn').textContent=`👤 لجاني (${my.split(' ')[0]})`;
+  $('saveBtn').hidden=!exact; $('saveBtn').textContent=exact&&exact===my?'✕ إلغاء حفظ اسمي':'☆ هذا اسمي، احفظه';
+  $('icsBtn').hidden=!nq||!hits.length;
+  showNext(hits,nq);
+  writeHash();
+}
 
-  function render(q) {
-    if (!q) { drop.style.display='none'; return; }
-    const hits = TRAINERS.filter(t => wordMatch(t.name, q)).slice(0, 10);
-    if (!hits.length) { drop.style.display='none'; return; }
-    drop.innerHTML = hits.map((t, i) => {
-      const idx = t.name.indexOf(q);
-      let dn = esc(t.name);
-      if (idx >= 0)
-        dn = esc(t.name.slice(0,idx)) +
-             `<mark>${esc(t.name.slice(idx,idx+q.length))}</mark>` +
-             esc(t.name.slice(idx+q.length));
-      return `<div class="ac-item" data-n="${esc(t.name)}" data-i="${i}">
-                <span class="ac-num">${t.id}.</span>${dn}</div>`;
-    }).join('');
-    drop.style.display='block'; si=-1;
-    drop.querySelectorAll('.ac-item').forEach(el =>
-      el.addEventListener('click', () => pick(el.dataset.n)));
-  }
+/* ── أقرب اختبار ──────────────────────────────────────────────── */
+function showNext(hits,nq){
+  const el=$('next'), src=nq?hits:ROWS.concat(DAYS.flatMap((d,di)=>d.p.map((p,pi)=>p.gen?{di,pi}:null).filter(Boolean)));
+  const inDay=src.filter(r=>day<0||r.di===day);
+  const up=inDay.map(r=>({r,t:+startOf(r.di,r.pi)})).filter(x=>x.t>Date.now()).sort((a,b)=>a.t-b.t)[0];
+  el.hidden=!inDay.length||view==='grid';
+  if(el.hidden)return;
+  if(!up){el.textContent='بدأت كل الاختبارات المعروضة أو انتهت.';return;}
+  const {di,pi}=up.r, d=DAYS[di], left=Math.round((Date.parse(d.iso)-Date.parse(ksaDay(Date.now())))/864e5);
+  const when=left===0?'اليوم':left===1?'غدًا':left===2?'بعد يومين':`بعد ${nDay(left)}`;
+  const rooms=nq?hits.filter(r=>r.di===di&&r.pi===pi).map(r=>r.room):[];
+  el.innerHTML=`<b>أقرب اختبار ${when}:</b> ${d.day} ${d.hj}<span>هـ</span>، ${PERIODS[pi][0]} ${PERIODS[pi][1]}${rooms.length?`، ${rooms.length>1?'القاعات':'القاعة'} ${rooms.join('، ')}`:''}`;
+}
 
-  function pick(name){
-    inp.value=name; nameQ=name; clr.style.display='block';
-    drop.style.display='none'; applyFilters();
-  }
+/* ── ملف التقويم ──────────────────────────────────────────────── */
+// موعد واحد لكل فترة. الملف لا يذكر مدة الاختبار، فيُسجَّل وقت البدء وحده مع تنبيه قبله بساعة
+function icsText(hits){
+  const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const e=t=>t.replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\n/g,'\\n');
+  // السطر في ملفات التقويم لا يتجاوز 75 بايتًا
+  const fold=l=>{let o='',n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1;}o+=c;n+=b;}return o;};
+  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abha TVTC//Exam Committees 1448//AR','CALSCALE:GREGORIAN'];
+  DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>{
+    const x=hits.filter(r=>r.di===di&&r.pi===pi); if(!x.length)return;
+    const rooms=x.map(r=>r.room).join('، '), names=[...new Set(x.map(r=>r.course))].join('، ');
+    out.push('BEGIN:VEVENT',`UID:${d.iso}-${pi+1}-${x.map(r=>r.room).join('-')}@abha-exams-1448`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(startOf(di,pi))}`,
+      `SUMMARY:${e(`اختبار ${names} (قاعة ${rooms})`)}`,`LOCATION:${e(`الكلية التقنية بأبها، قاعة ${rooms}`)}`,
+      `DESCRIPTION:${e(PERIODS[pi].join(' ')+'\n'+x.map(r=>`قاعة ${r.room}، لجنة ${r.com}: ${r.course} (${r.code})، شعبة ${r.sec}، ${nStu(r.n)}، ${r.trs.join(' / ')}`).join('\n'))}`,
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير بالاختبار','TRIGGER:-PT1H','END:VALARM','END:VEVENT');
+  }));
+  return out.concat('END:VCALENDAR').map(fold).join('\r\n')+'\r\n';
+}
 
-  inp.addEventListener('input', () => {
-    nameQ = inp.value;
-    clr.style.display = nameQ ? 'block' : 'none';
-    render(nameQ.trim()); applyFilters();
-  });
-  clr.addEventListener('click', () => {
-    inp.value=nameQ=''; clr.style.display='none';
-    drop.style.display='none'; applyFilters();
-  });
-  inp.addEventListener('keydown', e => {
-    const items = drop.querySelectorAll('.ac-item');
-    if (!items.length) return;
-    if (e.key==='ArrowDown'){e.preventDefault();si=Math.min(si+1,items.length-1);items.forEach((el,i)=>el.classList.toggle('ac-sel',i===si))}
-    else if (e.key==='ArrowUp'){e.preventDefault();si=Math.max(si-1,0);items.forEach((el,i)=>el.classList.toggle('ac-sel',i===si))}
-    else if (e.key==='Enter'&&si>=0){e.preventDefault();pick(items[si].dataset.n)}
-    else if (e.key==='Escape'){drop.style.display='none'}
-  });
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.name-wrap')) drop.style.display='none';
-  });
-})();
+/* ── الأحداث ──────────────────────────────────────────────────── */
+$('dateBtns').innerHTML='<button type="button" class="dbtn" data-di="-1">الكل<br><small>7 أيام</small></button>'
+  +DAYS.map((d,i)=>`<button type="button" class="dbtn" data-di="${i}">${d.day}${d.iso===TODAY?' (اليوم)':''}<br><small>${d.hj}</small></button>`).join('');
+$('dateBtns').addEventListener('click',e=>{const b=e.target.closest('.dbtn');if(b){day=+b.dataset.di;render();}});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){view=b.dataset.v;render();}});
+$('main').addEventListener('click',e=>{const b=e.target.closest('.lnk');if(b){setQ(b.dataset.t);view='days';render();window.scrollTo(0,0);}});
 
-/* ── SAVE IMAGE ───────────────────────────────────────────────── */
-document.getElementById('imgBtn').addEventListener('click', async () => {
-  const btn=document.getElementById('imgBtn');
-  const ctrl=document.getElementById('ctrlBar');
-  const res=document.getElementById('resBar');
-  btn.disabled=true; btn.textContent='⏳ جاري الحفظ…';
-  ctrl.style.display='none'; res.style.display='none';
-  window.scrollTo(0,0);
-  await new Promise(r=>setTimeout(r,150));
-  try {
-    const canvas = await html2canvas(document.body,{
-      scale:2, useCORS:true, backgroundColor:'#f8f5ee',
-      scrollX:0, scrollY:0,
-      windowWidth:document.body.scrollWidth,
-      windowHeight:document.body.scrollHeight
-    });
-    const a=document.createElement('a');
-    a.download='جدول-المراقبات-1447.png';
-    a.href=canvas.toDataURL('image/png'); a.click();
-  } catch {
-    alert('تعذّر الحفظ. استخدم زر "طباعة" بدلاً من ذلك.');
-  } finally {
-    ctrl.style.display='flex'; res.style.display='block';
-    btn.disabled=false; btn.innerHTML='📸 حفظ صورة';
-  }
+const inp=$('nameInp'), drop=$('acDrop'); let si=-1;
+function setQ(v){q=v;inp.value=v;drop.hidden=true;}
+function suggest(){
+  const nq=norm(q); si=-1;
+  const hits=nq&&!/^\d+$/.test(nq)?TRAINERS.filter(t=>nameMatch(t,nq)).slice(0,10):[];
+  drop.hidden=!hits.length;
+  drop.innerHTML=hits.map(t=>`<div class="ac-item" data-n="${esc(t)}">${esc(t)}</div>`).join('');
+}
+inp.addEventListener('input',()=>{q=inp.value;suggest();render();});
+drop.addEventListener('click',e=>{const x=e.target.closest('.ac-item');if(x){setQ(x.dataset.n);render();}});
+$('nameClear').addEventListener('click',()=>{setQ('');render();inp.focus();});
+inp.addEventListener('keydown',e=>{
+  const it=[...drop.children];
+  if(e.key==='Escape'||(e.key==='Enter'&&si<0)){drop.hidden=true;return;}
+  if(drop.hidden||!it.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault(); si=Math.max(0,Math.min(it.length-1,si+(e.key==='ArrowDown'?1:-1)));
+    it.forEach((el,i)=>el.classList.toggle('ac-sel',i===si)); it[si].scrollIntoView({block:'nearest'});
+  }else if(e.key==='Enter'){e.preventDefault();setQ(it[si].dataset.n);render();}
 });
+document.addEventListener('click',e=>{if(!e.target.closest('.name-wrap'))drop.hidden=true;});
+window.addEventListener('hashchange',()=>{readHash();inp.value=q;render();});
+
+$('myBtn').addEventListener('click',()=>{setQ(my);day=-1;view='days';render();});
+$('saveBtn').addEventListener('click',()=>{const t=q.trim();my=my===t?'':t;store.set(my);render();});
+$('icsBtn').addEventListener('click',()=>{
+  const nq=norm(q), hits=ROWS.filter(r=>(day<0||r.di===day)&&rowMatch(r,nq));
+  const a=document.createElement('a'), u=URL.createObjectURL(new Blob([icsText(hits)],{type:'text/calendar;charset=utf-8'}));
+  a.href=u; a.download='لجان-الاختبارات-1448.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000);
+});
+
+/* ── التثبيت ──────────────────────────────────────────────────── */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let prompt0=null;
+$(mobile?'icM':'icD').classList.add('mine');
+function hideInstall(){$('inst').hidden=true;$('hdrInst').hidden=true;}
+if(standalone)hideInstall();
+async function install(){
+  if(!prompt0){$('inst').scrollIntoView({behavior:'smooth'});return;}
+  const p=prompt0; prompt0=null; document.querySelectorAll('.go').forEach(b=>b.hidden=true);
+  p.prompt(); await p.userChoice;
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;document.querySelectorAll('.go').forEach(b=>b.hidden=false);});
+window.addEventListener('appinstalled',hideInstall);
+$('hdrInst').addEventListener('click',install);
+document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',install));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+function flash(btn,msg,back){btn.textContent=msg;setTimeout(()=>btn.textContent=back,1800);}
+$('shareBtn').addEventListener('click',async()=>{
+  const b=$('shareBtn'), data={title:document.title,url:location.href};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){
+    try{await navigator.share(data);return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  try{await navigator.clipboard.writeText(location.href);flash(b,'✓ نُسخ الرابط','🔗 مشاركة');}
+  catch(e){flash(b,'انسخ الرابط من المتصفح','🔗 مشاركة');}
+});
+
+$('imgBtn').addEventListener('click',async()=>{
+  const btn=$('imgBtn'); btn.disabled=true; btn.textContent='⏳ جاري الحفظ…';
+  const W=1240;
+  try{
+    const opt={useCORS:true,backgroundColor:'#f8f5ee',scrollX:0,scrollY:0,windowWidth:W,windowHeight:900,
+      onclone:d=>d.body.classList.add('shot')};
+    // الدقة تنخفض تلقائيًّا في الصور الطويلة كي لا تتجاوز حد الجوال
+    const scale=Math.min(2,Math.sqrt(16e6/(W*(view==='grid'?1500:document.querySelectorAll('.per tr,.day-h,.gen,.rsv').length*38+300))));
+    const canvas=await html2canvas(document.body,{...opt,scale});
+    const a=document.createElement('a');
+    a.download='جدول-اللجان-1448.png'; a.href=canvas.toDataURL('image/png'); a.click();
+  }catch(e){alert('تعذّر حفظ الصورة. استخدم زر «طباعة» بدلًا من ذلك.');}
+  finally{btn.disabled=false;btn.textContent='📸 حفظ صورة';}
+});
+
+readHash(); inp.value=q; render();
 </script>
 </body>
 </html>
