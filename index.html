@@ -169,6 +169,15 @@
       .per th{font-size:11.5px}
     }
 
+    /* IMAGE DIALOG */
+    .dlg{margin:auto;border:0;border-radius:14px;padding:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--text);direction:rtl}
+    .dlg::backdrop{background:rgba(10,26,39,.65)}
+    .dlg h2{font-size:18px;color:var(--navy);margin-bottom:10px}
+    .dlg .pv{max-height:42vh;overflow:auto;border:1.5px solid var(--border);border-radius:8px;background:var(--cream)}
+    .dlg .pv img{display:block;width:100%}
+    .dlg p{font-size:13.5px;color:var(--textmd);line-height:1.7;margin-top:10px}
+    .dlg .abtn{display:block;width:100%;margin-top:10px;padding:12px;white-space:normal}
+
     /* PRINT + SAVED IMAGE */
     .shot .rsv.blank{display:block}
     .shot .periods{grid-template-columns:1fr 1fr}
@@ -177,7 +186,7 @@
     .shot .bar,.shot .tabs,.shot .next{display:none}
     .shot .tbl-wrap{overflow:visible}
     @media print{
-      .bar,.tabs,.next{display:none!important}
+      .bar,.tabs,.next,.dlg{display:none!important}
       .rsv.blank{display:block}
       body{background:#fff;font-size:11px}
       main{padding:4px 0}
@@ -213,6 +222,17 @@
 </header>
 
 <main class="wrap" id="main" tabindex="-1" style="outline:0"></main>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT">الصورة جاهزة</h2>
+  <div class="pv" tabindex="0" aria-label="معاينة الصورة"><img id="dlgImg" alt="صورة الجدول المعروض"></div>
+  <p id="dlgLong" hidden>الصورة طويلة، وقد تصغّرها تطبيقات المراسلة فتصعب قراءتها. الأوضح أن تختار يومًا واحدًا ثم ترسل صورته.</p>
+  <button type="button" class="abtn abtn-img" id="dlgShare">📤 مشاركة: واتساب أو تليجرام أو غيرهما</button>
+  <button type="button" class="abtn" id="dlgCopy">📋 نسخ الصورة للصقها في المحادثة</button>
+  <button type="button" class="abtn" id="dlgSave">💾 حفظ</button>
+  <button type="button" class="abtn" id="dlgClose">إغلاق</button>
+  <p id="dlgMsg" role="status"></p>
+</dialog>
 
 <template id="instT">
   <section class="inst">
@@ -531,7 +551,7 @@ function resultHtml(){
   const days=new Set(hits.map(r=>r.di)).size, stu=hits.reduce((a,r)=>a+r.n,0);
   const sum=hits.length?`<b>${nCom(hits.length)}</b>${kind==='day'?'':` في ${days===2?'يومين':nDay(days)}`}، و<b>${nStu(stu)}</b>`:'';
   return navHtml(kind!=='all')+`<h2 class="ttl">${K.title(val)}</h2><div class="res-bar">${sum}</div>`
-    +`<div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 حفظ صورة</button>`
+    +`<div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 صورة</button>`
     +(kind!=='all'&&hits.length?'<button type="button" class="abtn" data-act="ics">📆 إضافة إلى التقويم</button>':'')
     +(kind==='trainer'?`<button type="button" class="abtn" data-act="mine">${my===val?'✕ إلغاء حفظ اسمي':'☆ هذا اسمي، احفظه'}</button>`:'')+`</div>`
     +(kind==='all'?`<div class="tabs"><button type="button" class="tab" data-go="all" aria-pressed="${!grid}">حسب الأيام</button><button type="button" class="tab" data-go="all" data-g="1" aria-pressed="${grid}">حسب المدربين</button></div>`:'')
@@ -569,6 +589,35 @@ function icsText(hits){
 }
 
 
+/* ── نافذة الصورة: مشاركة أو نسخ أو حفظ ───────────────────────── */
+// المشاركة تفتح قائمة الجهاز نفسه، وفيها واتساب وتليجرام وكل تطبيق مثبّت يقبل الصور.
+// والمتصفح الذي لا يدعمها يظهر فيه زر النسخ بدلًا منها.
+let imgFile=null, imgUrl='';
+const canShareImg=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+function openImage(blob,long){
+  imgFile=new File([blob],'lijan-1448.png',{type:'image/png'});
+  if(imgUrl)URL.revokeObjectURL(imgUrl);
+  imgUrl=URL.createObjectURL(blob); $('dlgImg').src=imgUrl;
+  const sh=canShareImg(imgFile), cp=!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
+  $('dlgShare').hidden=!sh; $('dlgCopy').hidden=sh||!cp; $('dlgLong').hidden=!long;
+  $('dlgMsg').textContent=sh||cp?'':'هذا المتصفح لا يدعم المشاركة المباشرة. احفظ الصورة ثم أرسلها من التطبيق الذي تريده.';
+  $('dlg').showModal();
+}
+$('dlgShare').addEventListener('click',async()=>{
+  try{await navigator.share({files:[imgFile]});}
+  catch(e){if(e.name!=='AbortError')$('dlgMsg').textContent='تعذّرت المشاركة من هذا المتصفح. احفظ الصورة ثم أرسلها من التطبيق الذي تريده.';}
+});
+$('dlgCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':imgFile})]);$('dlgMsg').textContent='✓ نُسخت الصورة. افتح المحادثة في واتساب أو تليجرام والصقها.';}
+  catch(e){$('dlgMsg').textContent='تعذّر النسخ. احفظ الصورة ثم أرسلها من التطبيق الذي تريده.';}
+});
+$('dlgSave').addEventListener('click',()=>{
+  const a=document.createElement('a'); a.download='لجان-الاختبارات-1448.png'; a.href=imgUrl; document.body.append(a); a.click(); a.remove();
+  $('dlgMsg').textContent='بدأ حفظ الصورة في جهازك.';
+});
+$('dlgClose').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close();});
+
 /* ── الأحداث ──────────────────────────────────────────────────── */
 function flash(btn,msg){const t=btn.textContent;btn.textContent=msg;setTimeout(()=>btn.textContent=t,1800);}
 const ACT={
@@ -585,15 +634,16 @@ const ACT={
     a.href=u; a.download='لجان-الاختبارات-1448.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000);
   },
   async img(btn){
-    const t=btn.textContent; btn.disabled=true; btn.textContent='⏳ جاري الحفظ…';
+    const t=btn.textContent; btn.disabled=true; btn.textContent='⏳ جاري التجهيز…';
     const W=1240, grid=view==='grid';
     try{
       // الدقة تنخفض تلقائيًّا في الصور الطويلة كي لا تتجاوز حد الجوال
       const scale=Math.min(2,Math.sqrt(16e6/(W*(grid?1500:document.querySelectorAll('.per tr,.day-h,.gen,.rsv').length*38+300))));
       const canvas=await html2canvas(document.body,{useCORS:true,backgroundColor:'#f8f5ee',scrollX:0,scrollY:0,windowWidth:W,windowHeight:400,scale,
         onclone:d=>d.body.classList.add('shot')});
-      const a=document.createElement('a'); a.download='لجان-الاختبارات-1448.png'; a.href=canvas.toDataURL('image/png'); a.click();
-    }catch(e){alert('تعذّر حفظ الصورة. استخدم زر «طباعة» بدلًا من ذلك.');}
+      const blob=await new Promise((ok,no)=>canvas.toBlob(x=>x?ok(x):no(new Error('blob')),'image/png'));
+      openImage(blob,canvas.height>canvas.width*2);
+    }catch(e){alert('تعذّر تجهيز الصورة. استخدم زر «طباعة» بدلًا من ذلك.');}
     finally{btn.disabled=false;btn.textContent=t;}
   },
   async install(){
@@ -618,7 +668,7 @@ $('main').addEventListener('input',e=>{
 $('main').addEventListener('keydown',e=>{
   if(e.target.id==='flt'&&e.key==='Enter'){const o=[...document.querySelectorAll('.op')].filter(o=>!o.hidden);if(o.length===1)o[0].click();}
 });
-window.addEventListener('popstate',()=>{readHash();render();});
+window.addEventListener('popstate',()=>{if($('dlg').open)$('dlg').close();readHash();render();});
 
 /* ── التثبيت ──────────────────────────────────────────────────── */
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
