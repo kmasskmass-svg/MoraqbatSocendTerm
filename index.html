@@ -169,6 +169,34 @@
       .per th{font-size:11.5px}
     }
 
+    /* STATISTICS */
+    .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 4px}
+    .tile{background:#fff;border:1.5px solid var(--border);border-radius:11px;padding:14px 14px 12px;line-height:1.5}
+    .tile b{display:block;font-size:32px;line-height:1.2;color:var(--navy)}
+    .tile span{display:block;font-size:15.5px;font-weight:700;color:var(--navy)}
+    .tile small{display:block;font-size:13px;color:var(--textmd)}
+    .sts{columns:2;column-gap:16px;margin-top:16px}
+    .st{break-inside:avoid;background:#fff;border:1.5px solid var(--border);border-radius:11px;padding:16px;margin-bottom:16px}
+    .st h3,.st summary{font-size:17px;font-weight:700;color:var(--navy)}
+    .st summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+    .st summary::-webkit-details-marker{display:none}
+    .st summary::after{content:'+';font-size:22px;line-height:1}
+    .st[open] summary::after{content:'−'}
+    .st p{font-size:13.5px;color:var(--textmd);line-height:1.6;margin-bottom:8px}
+    .st ul{list-style:none}
+    .st li{display:grid;grid-template-columns:168px 1fr 92px;gap:10px;align-items:center;padding:5px 0;line-height:1.4}
+    .st .l{font-size:14px;font-weight:500}
+    .st .l .code{font-size:13px}
+    .st .t{display:block;height:14px}
+    .st .t i{display:block;height:14px;background:var(--navy2);border-radius:4px 0 0 4px}
+    .st .v{font-size:15px;font-weight:700;color:var(--navy)}
+    .st .v small{display:block;font-size:12px;font-weight:500;color:var(--textmd)}
+    @media (max-width:900px){.sts{columns:1}.tiles{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.st li{grid-template-columns:124px 1fr 82px;gap:8px}.st{padding:14px 12px}.tile{padding:12px}}
+    .shot .tiles{grid-template-columns:repeat(4,1fr)}.shot .sts{columns:1}.shot .st li{grid-template-columns:260px 1fr 110px}
+    @media print{.tiles{grid-template-columns:repeat(4,1fr);gap:8px}.sts{columns:2;margin-top:6px}.st{padding:10px 14px;margin-bottom:8px}.st li{padding:1px 0;grid-template-columns:200px 1fr 120px}.st .v{display:grid;grid-template-columns:24px 1fr}.st .v small{align-self:center}.tile{padding:6px 12px}.tile b{font-size:22px}.st:not([open]):is(details){display:none}.note{padding-top:4px}}
+    .shot .st:not([open]):is(details){display:none}
+
     /* IMAGE DIALOG */
     .dlg{margin:auto;border:0;border-radius:14px;padding:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--text);direction:rtl}
     .dlg::backdrop{background:rgba(10,26,39,.65)}
@@ -419,6 +447,7 @@ const cnt = (n,one,two,few,many) => n===1?one : n===2?two : (n%100>=3&&n%100<=10
 const nCom = n => cnt(n,'لجنة واحدة','لجنتان','لجان','لجنة');
 const nDay = n => cnt(n,'يوم واحد','يومان','أيام','يومًا');
 const nStu = n => cnt(n,'متدرب واحد','متدربان','متدربين',n%100>=11?'متدربًا':'متدرب');
+const nSeat = n => cnt(n,'مقعد اختبار واحد','مقعدا اختبار','مقاعد اختبار','مقعد اختبار');
 const HJ = d => `${d.hj}<span>هـ</span>`;
 
 // قائمة مسطحة باللجان، وأخرى بمقررات مبنى الدراسات العامة
@@ -465,7 +494,7 @@ let kind='', val='', view='days';
 function readHash(){
   const h=new URLSearchParams(location.hash.slice(1));
   kind=h.get('k')||''; val=h.get('v')||''; view=h.get('g')?'grid':'days';
-  if(kind!=='install'&&!KINDS[kind]){kind='';val='';}
+  if(kind!=='install'&&kind!=='stats'&&!KINDS[kind]){kind='';val='';}
   if(KINDS[kind]&&kind!=='all'&&val&&!KINDS[kind].list().some(o=>o[0]===val))val='';
 }
 function go(k,v,g){
@@ -536,7 +565,7 @@ function homeHtml(){
   return `<h2 class="ask">ماذا تريد أن تعرض؟</h2><div class="menu">`
     +Object.entries(KINDS).map(([k,K])=>`<button type="button" class="mb${k==='all'?' all':''}" data-go="${k}"><i aria-hidden="true">${K.icon}</i>${K.name}</button>`).join('')
     +`</div><div class="menu2">${my?`<button type="button" class="abtn" data-go="trainer" data-v="${esc(my)}">⭐ لجاني: ${esc(my)}</button>`:''}`
-    +`${standalone?'':'<button type="button" class="abtn abtn-img" data-go="install">⬇ تثبيت التطبيق</button>'}</div>`;
+    +`<button type="button" class="abtn" data-go="stats">📊 إحصاءات</button>${standalone?'':'<button type="button" class="abtn abtn-img" data-go="install">⬇ تثبيت التطبيق</button>'}</div>`;
 }
 const navHtml=back=>`<div class="bar"><button type="button" class="abtn" data-go="">⌂ الرئيسية</button>${back?`<button type="button" class="abtn" data-go="${kind}">تغيير الاختيار</button>`:''}</div>`;
 function optsHtml(){
@@ -549,7 +578,7 @@ function optsHtml(){
 function resultHtml(){
   const K=KINDS[kind], [hits,gens]=found(), grid=kind==='all'&&view==='grid';
   const days=new Set(hits.map(r=>r.di)).size, stu=hits.reduce((a,r)=>a+r.n,0);
-  const sum=hits.length?`<b>${nCom(hits.length)}</b>${kind==='day'?'':` في ${days===2?'يومين':nDay(days)}`}، و<b>${nStu(stu)}</b>`:'';
+  const sum=hits.length?`<b>${nCom(hits.length)}</b>${kind==='day'?'':` في ${days===2?'يومين':nDay(days)}`}، و<b>${kind==='course'||kind==='sec'?nStu(stu):nSeat(stu)}</b>`:'';
   return navHtml(kind!=='all')+`<h2 class="ttl">${K.title(val)}</h2><div class="res-bar">${sum}</div>`
     +`<div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 صورة</button>`
     +(kind!=='all'&&(hits.length||gens.length)?'<button type="button" class="abtn" data-act="ics">📆 إضافة إلى التقويم</button>':'')
@@ -557,9 +586,44 @@ function resultHtml(){
     +(kind==='all'?`<div class="tabs"><button type="button" class="tab" data-go="all" aria-pressed="${!grid}">حسب الأيام</button><button type="button" class="tab" data-go="all" data-g="1" aria-pressed="${grid}">حسب المدربين</button></div>`:'')
     +(grid?gridHtml():nextHtml(hits,gens)+daysHtml(hits,gens));
 }
+/* ── الإحصاءات: تُحسب من البيانات نفسها، فتتغير بتغيرها ────────── */
+function statsHtml(){
+  const seats=a=>a.reduce((x,r)=>x+r.n,0), slots=a=>new Set(a.map(r=>r.di+'-'+r.pi)).size;
+  const deptSlots=slots(ROWS), allSlots=slots([...ROWS,...GENS]), merged=ROWS.filter(r=>r.sec.includes(' / '));
+  const ns=ROWS.map(r=>r.n), p1=ROWS.filter(r=>r.pi===0).length, gens=COURSES.filter(c=>c.gen).length;
+  const tile=(n,t,d)=>`<div class="tile"><b>${n}</b><span>${t}</span>${d?`<small>${d}</small>`:''}</div>`;
+  // أعمدة أفقية بلون واحد، والرقم مكتوب على كل عمود
+  // fold: قائمة طويلة تُفتح بالضغط، وتظهر في الصورة والطباعة إن كانت مفتوحة
+  const bars=(title,sub,rows,fold)=>{const m=Math.max(...rows.map(x=>x.v));
+    return `<${fold?'details':'section'} class="st">${fold?`<summary>${title}</summary>`:`<h3>${title}</h3>`}<p>${sub}</p><ul>${rows.map(x=>`<li><span class="l">${x.l}</span><span class="t"><i style="width:${(x.v/m*100).toFixed(1)}%"></i></span><span class="v">${x.v}${x.s?`<small>${x.s}</small>`:''}</span></li>`).join('')}</ul></${fold?'details':'section'}>`;};
+  const group=(keys,f,l)=>keys.map(k=>{const a=ROWS.filter(r=>f(r,k));return {l:l(k),v:a.length,a};});
+  const days=group(DAYS.map((d,i)=>i),(r,i)=>r.di===i,i=>`${DAYS[i].day} ${DAYS[i].hj}`).map(x=>({...x,s:nSeat(seats(x.a))}));
+  const rooms=group(ROOMS,(r,k)=>r.room===k,k=>`قاعة ${k}`).map(x=>({...x,s:nSeat(seats(x.a))}));
+  const crs=group(COURSES.filter(c=>!c.gen),(r,c)=>r.code===c.code,c=>esc(c.course)+codeHtml(c.code)).map(x=>({l:x.l,v:seats(x.a),s:nCom(x.v)})).sort((a,b)=>b.v-a.v);
+  const trs=group(TRAINERS,(r,t)=>r.trs.includes(t),t=>esc(t)).map(x=>({...x,s:nSeat(seats(x.a))})).sort((a,b)=>b.v-a.v);
+  return navHtml()+`<h2 class="ttl">إحصاءات الاختبارات</h2>
+    <div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 صورة</button></div>
+    <div class="tiles">`
+    +tile(DAYS.length,'أيام الاختبارات')
+    +tile(allSlots,'الفترات',`${deptSlots} فيها لجان للقسم`)
+    +tile(ROWS.length,'اللجان',`${p1} في الأولى و${ROWS.length-p1} في الثانية`)
+    +tile(ROOMS.length,'القاعات','ومعها مبنى الدراسات العامة')
+    +tile(COURSES.length,'المواد',`${COURSES.length-gens} للقسم و${gens} للدراسات العامة`)
+    +tile(SECS.length,'الشُّعب',merged.length?`${merged.reduce((a,r)=>a+r.sec.split(' / ').length,0)} منها مدموجة في ${nCom(merged.length)}`:'')
+    +tile(TRAINERS.length,'مدربو الشعب')
+    +tile(seats(ROWS),'مقاعد الاختبار',`متوسط اللجنة ${Math.round(seats(ROWS)/ROWS.length)}، من ${Math.min(...ns)} إلى ${Math.max(...ns)}`)
+    +`</div><p class="note">مقاعد الاختبار مجموع أعداد اللجان لا عدد الأشخاص، لأن المتدرب يُحسب في كل مادة يختبرها. ولا تشمل مواد مبنى الدراسات العامة، فأعدادها ليست في الجدول.</p>
+    <div class="sts">`
+    +bars('اللجان في كل يوم','عدد اللجان، وتحته عدد المقاعد',days)
+    +bars('اللجان في كل قاعة','طوال أيام الاختبارات',rooms)
+    +bars('المتدربون في كل مادة','مواد القسم، من الأكثر إلى الأقل',crs,true)
+    +bars('لجان كل مدرب','لجان شُعبه، لا تكليفات المراقبة. واللجنة المشتركة تُحسب لكلا المدربين',trs,true)
+    +`</div>`;
+}
 function render(){
   const m=$('main');
   if(!kind)m.innerHTML=homeHtml();
+  else if(kind==='stats')m.innerHTML=statsHtml();
   else if(kind==='install'){
     m.innerHTML=navHtml(); m.append($('instT').content.cloneNode(true));
     m.querySelector(`[data-dev=${mobile?'m':'d'}]`).classList.add('mine');
@@ -639,10 +703,10 @@ const ACT={
   },
   async img(btn){
     const t=btn.textContent; btn.disabled=true; btn.textContent='⏳ جاري التجهيز…';
-    const W=1240, grid=view==='grid';
+    const grid=view==='grid', stats=kind==='stats', W=stats?1000:1240;
     try{
       // الدقة تنخفض تلقائيًّا في الصور الطويلة كي لا تتجاوز حد الجوال
-      const scale=Math.min(2,Math.sqrt(16e6/(W*(grid?1500:document.querySelectorAll('.per tr,.day-h,.gen,.rsv').length*38+300))));
+      const scale=Math.min(2,Math.sqrt(16e6/(W*(stats?$('main').offsetHeight+400:grid?1500:document.querySelectorAll('.per tr,.day-h,.gen,.rsv').length*38+300))));
       const canvas=await html2canvas(document.body,{useCORS:true,backgroundColor:'#f8f5ee',scrollX:0,scrollY:0,windowWidth:W,windowHeight:400,scale,
         onclone:d=>d.body.classList.add('shot')});
       const blob=await new Promise((ok,no)=>canvas.toBlob(x=>x?ok(x):no(new Error('blob')),'image/png'));
