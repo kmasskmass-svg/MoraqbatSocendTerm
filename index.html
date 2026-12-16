@@ -468,7 +468,12 @@ const COURSES = [...ROWS,...GENS].filter((r,i,a)=>a.findIndex(x=>x.code===r.code
 const START = ['08:00','10:30'];
 const startOf = (di,pi) => new Date(`${DAYS[di].iso}T${START[pi]}:00+03:00`);
 const ksaDay = ms => new Date(ms+3*36e5).toISOString().slice(0,10);
-const TODAY = ksaDay(Date.now());
+let TODAY = ksaDay(Date.now());
+// يختفي اليوم بعد هذه الساعة بتوقيت السعودية. غيّرها إن كانت اختباراتكم تنتهي بعدها
+const DAY_END = '14:00';
+const ended = di => Date.now() >= +new Date(`${DAYS[di].iso}T${DAY_END}:00+03:00`);
+let showOld = false;
+const live = r => showOld || !ended(r.di);
 const store = { get(){try{return localStorage.getItem('lijan-my')||''}catch(e){return ''}},
                 set(v){try{v?localStorage.setItem('lijan-my',v):localStorage.removeItem('lijan-my')}catch(e){}} };
 let my = store.get(); if(!TRAINERS.includes(my)) my='';
@@ -477,7 +482,7 @@ let my = store.get(); if(!TRAINERS.includes(my)) my='';
 // list: الخيارات [القيمة، النص، سطر صغير] — row/gen: ما يطابق الخيار — title: عنوان النتيجة
 const KINDS = {
   all:{name:'الجميع',icon:'📋',row:()=>true,gen:()=>true,title:()=>'جميع اللجان'},
-  trainer:{name:'المدرب',icon:'👤',ask:'اختر المدرب',flt:'اكتب أول الاسم للتصفية',list:()=>TRAINERS.map(t=>[t,t,nCom(ROWS.filter(r=>r.trs.includes(t)).length)]),
+  trainer:{name:'المدرب',icon:'👤',ask:'اختر المدرب',flt:'اكتب أول الاسم للتصفية',list:()=>TRAINERS.map(t=>[t,t,nCom(ROWS.filter(r=>live(r)&&r.trs.includes(t)).length)]),
     row:(r,v)=>r.trs.includes(v),gen:()=>false,title:v=>`مدرب الشعبة: ${esc(v)}`},
   course:{name:'المادة',icon:'📘',ask:'اختر المادة',flt:'اكتب اسم المادة أو رمزها',list:()=>COURSES.map(c=>[c.code,c.course,c.code+(c.gen?' — مبنى الدراسات العامة (14)':'')]),
     row:(r,v)=>r.code===v,gen:(g,v)=>g.code===v,title:v=>{const c=COURSES.find(c=>c.code===v);return `المقرر: ${esc(c.course)}${codeHtml(c.code)}`;}},
@@ -501,7 +506,7 @@ function go(k,v,g){
   const h=new URLSearchParams(); if(k)h.set('k',k); if(v)h.set('v',v); if(g)h.set('g','1');
   const u=h.toString()?'#'+h:location.pathname+location.search;
   try{history.pushState(null,'',u)}catch(e){}
-  kind=k||'';val=v||'';view=g?'grid':'days'; render(); window.scrollTo(0,0); $('main').focus({preventScroll:true});
+  showOld=false; kind=k||'';val=v||'';view=g?'grid':'days'; render(); window.scrollTo(0,0); $('main').focus({preventScroll:true});
 }
 
 /* ── العرض: جدول اللجان ───────────────────────────────────────── */
@@ -533,18 +538,18 @@ function daysHtml(hits,gens){
 
 /* ── العرض: جدول المدربين المجمّع ─────────────────────────────── */
 function gridHtml(){
-  const cols=[]; DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>{if(p.courses.length)cols.push([di,pi]);}));
+  const L=ROWS.filter(live), cols=[]; DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>{if(p.courses.length&&live({di}))cols.push([di,pi]);}));
   const h1=DAYS.map((d,di)=>{const n=cols.filter(c=>c[0]===di).length;return n?`<th colspan="${n}">${d.day}<small>${d.hj}</small></th>`:''}).join('');
   const h2=cols.map(([,pi])=>`<th>${pi?'الثانية':'الأولى'}</th>`).join('');
-  const body=TRAINERS.map((t,i)=>{
-    const mine=ROWS.filter(r=>r.trs.includes(t));
+  const body=TRAINERS.filter(t=>L.some(r=>r.trs.includes(t))).map((t,i)=>{
+    const mine=L.filter(r=>r.trs.includes(t));
     return `<tr><td>${i+1}</td><td class="td-name"><button type="button" class="lnk" data-go="trainer" data-v="${esc(t)}">${esc(t)}</button></td>`
       +cols.map(([di,pi])=>{const x=mine.filter(r=>r.di===di&&r.pi===pi).map(r=>r.room);return x.length?`<td class="r">${x.join('، ')}</td>`:'<td class="r empty-c">—</td>'}).join('')
       +`<td class="tot">${mine.length}</td></tr>`;
   }).join('');
-  const foot=cols.map(([di,pi])=>`<td>${ROWS.filter(r=>r.di===di&&r.pi===pi).length}</td>`).join('');
+  const foot=cols.map(([di,pi])=>`<td>${L.filter(r=>r.di===di&&r.pi===pi).length}</td>`).join('');
   return `<div class="tbl-wrap"><table class="mt"><thead><tr><th rowspan="2">م</th><th rowspan="2" class="td-name">مدرب الشعبة</th>${h1}<th rowspan="2">المجموع</th></tr><tr>${h2}</tr></thead>
-    <tbody>${body}</tbody><tfoot><tr><td></td><td class="td-name">عدد اللجان</td>${foot}<td class="tot">${ROWS.length}</td></tr></tfoot></table></div>
+    <tbody>${body}</tbody><tfoot><tr><td></td><td class="td-name">عدد اللجان</td>${foot}<td class="tot">${L.length}</td></tr></tfoot></table></div>
     <p class="note">الأرقام قاعات شُعب المدرب، وليست تكليفات مراقبة. واللجنة المشتركة بين مدربَين تظهر عند كليهما، وتُحسب مرة واحدة في صف «عدد اللجان».</p>`;
 }
 
@@ -559,7 +564,9 @@ function nextHtml(hits,gens){
 }
 
 /* ── الشاشات ──────────────────────────────────────────────────── */
-const found=()=>{const K=KINDS[kind];return [ROWS.filter(r=>K.row(r,val)),GENS.filter(g=>K.gen(g,val))];};
+const found=()=>{const K=KINDS[kind];return [ROWS.filter(r=>live(r)&&K.row(r,val)),GENS.filter(g=>live(g)&&K.gen(g,val))];};
+// عدد الأيام المنتهية التي فيها ما يطابق الاختيار
+const pastDays=()=>{const K=KINDS[kind];return new Set([...ROWS.filter(r=>K.row(r,val)),...GENS.filter(g=>K.gen(g,val))].map(r=>r.di).filter(ended)).size;};
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function homeHtml(){
   return `<h2 class="ask">ماذا تريد أن تعرض؟</h2><div class="menu">`
@@ -570,21 +577,25 @@ function homeHtml(){
 const navHtml=back=>`<div class="bar"><button type="button" class="abtn" data-go="">⌂ الرئيسية</button>${back?`<button type="button" class="abtn" data-go="${kind}">تغيير الاختيار</button>`:''}</div>`;
 function optsHtml(){
   const K=KINDS[kind];
+  if(DAYS.every((d,i)=>ended(i)))return navHtml()+`<h2 class="ttl">${K.ask}</h2><div class="empty">انتهت الاختبارات النهائية لهذا الفصل.<br>لمراجعة ما مضى افتح «الجميع» ثم «عرض ما انتهى».</div>`;
   return navHtml()+`<h2 class="ttl">${K.ask}</h2>`
     +(K.flt?`<input class="flt" id="flt" type="text" ${K.num?'inputmode="numeric"':''} placeholder="${K.flt}" aria-label="${K.flt}" autocomplete="off">`:'')
-    +`<div class="opts${K.small?' small':''}">`+K.list().map(([v,t,s])=>`<button type="button" class="op${K.small&&isNaN(t)?' wide':''}" data-go="${kind}" data-v="${esc(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')
+    +`<div class="opts${K.small?' small':''}">`+K.list().filter(([v])=>ROWS.some(r=>live(r)&&K.row(r,v))||GENS.some(g=>live(g)&&K.gen(g,v))).map(([v,t,s])=>`<button type="button" class="op${K.small&&isNaN(t)?' wide':''}" data-go="${kind}" data-v="${esc(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')
     +`</div><p class="note" id="noOp" hidden>لا يوجد خيار بهذا النص. امسح ما كتبته لتظهر الخيارات كلها.</p>`;
 }
 function resultHtml(){
   const K=KINDS[kind], [hits,gens]=found(), grid=kind==='all'&&view==='grid';
+  const past=pastDays(), none=!hits.length&&!gens.length;
+  const oldBtn=past?`<div class="bar"><button type="button" class="abtn" data-act="old">${showOld?'إخفاء ما انتهى':`عرض ما انتهى (${nDay(past)})`}</button></div>`:'';
   const days=new Set(hits.map(r=>r.di)).size, stu=hits.reduce((a,r)=>a+r.n,0);
-  const sum=hits.length?`<b>${nCom(hits.length)}</b>${kind==='day'?'':` في ${days===2?'يومين':nDay(days)}`}، و<b>${kind==='course'||kind==='sec'?nStu(stu):nSeat(stu)}</b>`:'';
+  const sum=hits.length?`${past&&!showOld?'المتبقي: ':''}<b>${nCom(hits.length)}</b>${kind==='day'?'':` في ${days===2?'يومين':nDay(days)}`}، و<b>${kind==='course'||kind==='sec'?nStu(stu):nSeat(stu)}</b>`:'';
+  if(none)return navHtml(kind!=='all')+`<h2 class="ttl">${K.title(val)}</h2><div class="empty">${kind==='all'?'انتهت الاختبارات النهائية لهذا الفصل.':kind==='day'?'انتهت اختبارات هذا اليوم.':'انتهت كل الاختبارات في هذا الاختيار.'}</div>`+oldBtn;
   return navHtml(kind!=='all')+`<h2 class="ttl">${K.title(val)}</h2><div class="res-bar">${sum}</div>`
     +`<div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 صورة</button>`
     +(kind!=='all'&&(hits.length||gens.length)?'<button type="button" class="abtn" data-act="ics">📆 إضافة إلى التقويم</button>':'')
     +(kind==='trainer'?`<button type="button" class="abtn" data-act="mine">${my===val?'✕ إلغاء حفظ اسمي':'☆ هذا اسمي، احفظه'}</button>`:'')+`</div>`
     +(kind==='all'?`<div class="tabs"><button type="button" class="tab" data-go="all" aria-pressed="${!grid}">حسب الأيام</button><button type="button" class="tab" data-go="all" data-g="1" aria-pressed="${grid}">حسب المدربين</button></div>`:'')
-    +(grid?gridHtml():nextHtml(hits,gens)+daysHtml(hits,gens));
+    +(grid?gridHtml():nextHtml(hits,gens)+daysHtml(hits,gens))+oldBtn;
 }
 /* ── الإحصاءات: تُحسب من البيانات نفسها، فتتغير بتغيرها ────────── */
 function statsHtml(){
@@ -690,6 +701,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close();})
 function flash(btn,msg){const t=btn.textContent;btn.textContent=msg;setTimeout(()=>btn.textContent=t,1800);}
 const ACT={
   print(){window.print();},
+  old(){showOld=!showOld;render();},
   mine(){my=my===val?'':val;store.set(my);render();},
   async share(b){
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){
@@ -744,6 +756,16 @@ let prompt0=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;if(kind==='install')render();});
 window.addEventListener('appinstalled',()=>{prompt0=null;if(kind==='install')go('');});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// يُحدَّث العرض وحده متى انتهى يوم أو تغيّر التاريخ، ولو بقي التطبيق مفتوحًا
+const stamp=()=>ksaDay(Date.now())+DAYS.filter((d,i)=>ended(i)).length;
+let seen=stamp();
+function tick(){
+  if(stamp()===seen||$('dlg').open||document.activeElement.id==='flt')return;
+  seen=stamp(); TODAY=ksaDay(Date.now()); render();
+}
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 
 readHash(); render();
 </script>
