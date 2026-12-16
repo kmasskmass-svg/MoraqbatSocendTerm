@@ -111,6 +111,8 @@
     .rsv.blank{display:none}
     .empty{background:#fff;border-radius:10px;padding:36px 20px;text-align:center;color:var(--textmd);line-height:1.9}
 
+    .periods .per:nth-child(3){grid-column:1/-1;border-right:0!important;border-top:2px solid var(--navy)!important}
+
     /* TRAINER GRID */
     .tbl-wrap{overflow-x:auto;background:#fff;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
     .mt{min-width:1040px;font-size:13px}
@@ -290,13 +292,13 @@
 
 <script>
 /* ── البيانات ──────────────────────────────────────────────────────
-   كل يوم فيه فترتان p:[الأولى، الثانية]، وفي كل فترة:
-     gen     : مقرر يُختبر في مبنى الدراسات العامة (14)
+   كل يوم فيه فتراته بالترتيب p:[الأولى، الثانية، الثالثة إن وُجدت]، وفي كل فترة:
+     gen     : مقرر يُختبر في مبنى الدراسات العامة (14): [اسمه، رمزه، اسم أو رمز سابق يبقى البحث به ممكنًا]
      reserve : أسماء الاحتياط (فارغة في الملف؛ اكتبها هنا بين علامتي التنصيص فتظهر)
      courses : [اسم المقرر، رمزه، لجانه]
    وكل لجنة: [الشعبة، عدد المتدربين، رقم اللجنة، القاعة، مدرب الشعبة]
    والشعبتان أو المدربان في لجنة واحدة يفصل بينهما " / "            */
-const PERIODS = [['الفترة الأولى','8:00 صباحاً'],['الفترة الثانية','10:30 صباحاً']];
+const PERIODS = [['الفترة الأولى','8:00 صباحاً'],['الفترة الثانية','10:30 صباحاً'],['الفترة الثالثة','1:00 مساءً']];
 const DAYS = [
   {day:'الخميس', hj:'15/7/1448', iso:'2026-12-24', p:[
     {gen:'', reserve:'', courses:[
@@ -311,7 +313,7 @@ const DAYS = [
         ['60294',25,8,309,'عبدالله سعد العسيري'],
         ['60263',26,9,310,'حسن مانع آل عمير'],
         ['60401',22,10,311,'علي احمد المغيدي']]],
-      ['موضوعات مختارة','ادار285',[
+      ['موضوعات مختارة (إدارة)','ادار285',[
         ['60301',28,11,312,'محمد علي عسيري'],
         ['60378 / 60393',28,12,313,'محمد علي عسيري']]]]},
     {gen:'', reserve:'', courses:[
@@ -320,7 +322,7 @@ const DAYS = [
         ['60306',26,2,302,'عبدالرحمن عبدالله الرعيني'],
         ['60374',22,3,303,'عبدالرحمن عبدالله الرعيني'],
         ['60298',22,4,304,'عبدالرحمن عبدالله الرعيني']]],
-      ['ريادة الاعمال في المجال المالي','رياد266',[
+      ['ريادة الأعمال في المجال المالي','رياد266',[
         ['60453',31,5,305,'عبدالله يحيى آل فائع'],
         ['60457',22,6,306,'عبدالله يحيى آل فائع']]]]}]},
 
@@ -338,7 +340,7 @@ const DAYS = [
       ['محاسبة متوسطة(2)','محسب212',[
         ['60333 / 60326',31,8,309,'علي محمد عسيري'],
         ['60316',13,9,310,'علي محمد عسيري']]],
-      ['موضوعات مختارة','محسب285',[
+      ['موضوعات مختارة (محاسبة)','محسب285',[
         ['60338',19,10,311,'علي محمد آل موسى'],
         ['60343',19,11,312,'علي محمد آل موسى']]]]},
     {gen:['رياضيات','رياض101'], reserve:'', courses:[
@@ -356,10 +358,11 @@ const DAYS = [
       ['إدارة الوقت','ادار241',[
         ['60295 / 60376',35,1,301,'تركي أحمد عسيري'],
         ['60353',12,2,302,'تركي أحمد عسيري']]],
-      ['محاسبة منشات مالية','محسب251',[
+      ['محاسبة منشآت مالية','محسب251',[
         ['60317',28,3,303,'عبدالسلام عبدالله القحطاني'],
         ['60322',25,4,304,'عبدالسلام عبدالله القحطاني'],
-        ['69184',22,5,305,'عبدالسلام عبدالله القحطاني']]]]}]},
+        ['69184',22,5,305,'عبدالسلام عبدالله القحطاني']]]]},
+    {gen:['لغة انجليزية','انجل112'], reserve:'', courses:[]}]},
 
   {day:'الثلاثاء', hj:'20/7/1448', iso:'2026-12-29', p:[
     {gen:'', reserve:'', courses:[
@@ -371,7 +374,7 @@ const DAYS = [
         ['61045',25,5,305,'خالد مداوي القحطاني'],
         ['61057',24,6,306,'خالد مداوي القحطاني'],
         ['61073',19,7,308,'خالد مداوي القحطاني']]]]},
-    {gen:['ثقافة إسلامية','اسلم101'], reserve:'', courses:[]}]},
+    {gen:['دراسات إسلامية','اسلم101','ثقافة إسلامية'], reserve:'', courses:[]}]},
 
   {day:'الأربعاء', hj:'21/7/1448', iso:'2026-12-30', p:[
     {gen:'', reserve:'', courses:[
@@ -383,7 +386,7 @@ const DAYS = [
         ['61156 / 61158',33,5,305,'الحسين سالم آل عثمان / عبدالسلام عبدالله القحطاني']]],
       ['محاسبة الزكاة والدخل','محسب261',[
         ['60340 / 60334',27,6,306,'الحسين سالم آل عثمان']]],
-      ['ريادة الاعمال في مجال الإدارة','رياد262',[
+      ['ريادة الأعمال في مجال الإدارة','رياد262',[
         ['60449',29,7,308,'حسن مانع آل عمير'],
         ['60447',24,8,309,'حسن مانع آل عمير'],
         ['60451',24,9,310,'حسن مانع آل عمير']]]]},
@@ -404,7 +407,7 @@ const DAYS = [
       ['محاسبة تكاليف','محسب241',[
         ['60330',21,5,305,'كليب احمد الزهراني'],
         ['69188 / 60313',34,6,306,'كليب احمد الزهراني']]],
-      ['المحاسبة باللغة الانجليزية','محسب275',[
+      ['المحاسبة باللغة الإنجليزية','محسب275',[
         ['60339',20,7,308,'علي محمد آل موسى'],
         ['60336',19,8,309,'علي محمد آل موسى']]]]},
     {gen:'', reserve:'', courses:[
@@ -420,7 +423,7 @@ const DAYS = [
 
   {day:'الأحد', hj:'25/7/1448', iso:'2027-01-03', p:[
     {gen:'', reserve:'', courses:[
-      ['مقدمة في الأقتصاد','اقصد101',[
+      ['مقدمة في الاقتصاد','اقصد101',[
         ['60266',30,1,301,'ظافر عبدالله الشهري'],
         ['60278',30,2,302,'ظافر عبدالله الشهري'],
         ['60284',29,3,303,'ظافر عبدالله الشهري'],
@@ -432,7 +435,7 @@ const DAYS = [
         ['60267',26,9,310,'ظافر عبدالله الشهري'],
         ['60405 / 60404',31,10,311,'سعيد عبدالرحمن الشهري'],
         ['60403',12,11,312,'سعيد عبدالرحمن الشهري']]]]},
-    {gen:['سلوك وظيفي','اسلك201'], reserve:'', courses:[]}]}
+    {gen:['السلوك الوظيفي','اسلك101','سلوك وظيفي اسلك201'], reserve:'', courses:[]}]}
 ];
 
 /* ── أدوات ────────────────────────────────────────────────────── */
@@ -453,7 +456,7 @@ const HJ = d => `${d.hj}<span>هـ</span>`;
 // قائمة مسطحة باللجان، وأخرى بمقررات مبنى الدراسات العامة
 const ROWS = [], GENS = [];
 DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>{
-  if(p.gen)GENS.push({di,pi,course:p.gen[0],code:p.gen[1]});
+  if(p.gen)GENS.push({di,pi,course:p.gen[0],code:p.gen[1],aka:p.gen[2]||''});
   p.courses.forEach(([course,code,list])=>list.forEach(([sec,n,com,room,tr])=>
     ROWS.push({di,pi,course,code,sec,n,com,room,trs:tr.split(' / ')})));
 }));
@@ -462,16 +465,16 @@ const TRAINERS = uniq(ROWS.flatMap(r=>r.trs)).sort((a,b)=>norm(a).localeCompare(
 const ROOMS = uniq(ROWS.map(r=>r.room)).sort((a,b)=>a-b);
 const SECS = uniq(ROWS.flatMap(r=>r.sec.split(' / '))).sort();
 const COURSES = [...ROWS,...GENS].filter((r,i,a)=>a.findIndex(x=>x.code===r.code)===i)
-  .map(({course,code})=>({course,code,gen:GENS.some(g=>g.code===code)})).sort((a,b)=>a.gen-b.gen||norm(a.course).localeCompare(norm(b.course),'ar'));
+  .map(({course,code,aka})=>({course,code,aka,gen:GENS.some(g=>g.code===code)})).sort((a,b)=>a.gen-b.gen||norm(a.course).localeCompare(norm(b.course),'ar'));
 
 // التوقيت دائمًا بتوقيت السعودية مهما كان توقيت الجهاز
-const START = ['08:00','10:30'];
+const START = ['08:00','10:30','13:00'];
 const startOf = (di,pi) => new Date(`${DAYS[di].iso}T${START[pi]}:00+03:00`);
 const ksaDay = ms => new Date(ms+3*36e5).toISOString().slice(0,10);
 let TODAY = ksaDay(Date.now());
-// يختفي اليوم بعد هذه الساعة بتوقيت السعودية. غيّرها إن كانت اختباراتكم تنتهي بعدها
-const DAY_END = '14:00';
-const ended = di => Date.now() >= +new Date(`${DAYS[di].iso}T${DAY_END}:00+03:00`);
+// يختفي اليوم بعد بدء آخر فترة فيه بهذا العدد من الساعات. غيّره إن كانت اختباراتكم أطول
+const HOURS_AFTER = 3.5;
+const ended = di => Date.now() >= +new Date(`${DAYS[di].iso}T${START[DAYS[di].p.length-1]}:00+03:00`) + HOURS_AFTER*36e5;
 let showOld = false;
 const live = r => showOld || !ended(r.di);
 const store = { get(){try{return localStorage.getItem('lijan-my')||''}catch(e){return ''}},
@@ -484,7 +487,7 @@ const KINDS = {
   all:{name:'الجميع',icon:'📋',row:()=>true,gen:()=>true,title:()=>'جميع اللجان'},
   trainer:{name:'المدرب',icon:'👤',ask:'اختر المدرب',flt:'اكتب أول الاسم للتصفية',list:()=>TRAINERS.map(t=>[t,t,nCom(ROWS.filter(r=>live(r)&&r.trs.includes(t)).length)]),
     row:(r,v)=>r.trs.includes(v),gen:()=>false,title:v=>`مدرب الشعبة: ${esc(v)}`},
-  course:{name:'المادة',icon:'📘',ask:'اختر المادة',flt:'اكتب اسم المادة أو رمزها',list:()=>COURSES.map(c=>[c.code,c.course,c.code+(c.gen?' — مبنى الدراسات العامة (14)':'')]),
+  course:{name:'المادة',icon:'📘',ask:'اختر المادة',flt:'اكتب اسم المادة أو رمزها',list:()=>COURSES.map(c=>[c.code,c.course,c.code+(c.gen?' — مبنى الدراسات العامة (14)':''),c.aka]),
     row:(r,v)=>r.code===v,gen:(g,v)=>g.code===v,title:v=>{const c=COURSES.find(c=>c.code===v);return `المقرر: ${esc(c.course)}${codeHtml(c.code)}`;}},
   room:{name:'القاعة',icon:'🚪',ask:'اختر القاعة',small:true,list:()=>[...ROOMS.map(r=>[String(r),r]),['14','مبنى الدراسات العامة (14)']],
     row:(r,v)=>String(r.room)===v,gen:(g,v)=>v==='14',title:v=>v==='14'?'مبنى الدراسات العامة (14)':`القاعة ${v}`},
@@ -498,7 +501,8 @@ const KINDS = {
 let kind='', val='', view='days';
 function readHash(){
   const h=new URLSearchParams(location.hash.slice(1));
-  kind=h.get('k')||''; val=h.get('v')||''; view=h.get('g')?'grid':'days';
+  kind=h.get('k')||''; val=h.get('v')||''; if(val==='اسلك201')val='اسلك101'; // رمز المقرر في النسخة السابقة
+  view=h.get('g')?'grid':'days';
   if(kind!=='install'&&kind!=='stats'&&!KINDS[kind]){kind='';val='';}
   if(KINDS[kind]&&kind!=='all'&&val&&!KINDS[kind].list().some(o=>o[0]===val))val='';
 }
@@ -527,7 +531,7 @@ function daysHtml(hits,gens){
       return `<section class="per"><h3><b>${PERIODS[pi][0]}</b> | ${PERIODS[pi][1]}</h3>`
         +(gen?`<div class="gen">${esc(gen.course)}${codeHtml(gen.code)} <span>— مبنى الدراسات العامة (14)</span></div>`:'')
         +(body?`<table><thead><tr><th>رقم الشعبة</th><th>عدد المتدربين</th><th>رقم اللجنة</th><th>القاعة</th><th class="c-name">مدرب الشعبة</th></tr></thead><tbody>${body}</tbody></table>`:'')
-        +(whole?`<div class="rsv${p.reserve?'':' blank'}"><b>الاحتياط:</b> ${esc(p.reserve)}</div>`:'')
+        +(whole&&(pi<2||p.reserve)?`<div class="rsv${p.reserve?'':' blank'}"><b>الاحتياط:</b> ${esc(p.reserve)}</div>`:'')
         +`</section>`;
     }).filter(Boolean);
     if(!pers.length)return '';
@@ -540,7 +544,7 @@ function daysHtml(hits,gens){
 function gridHtml(){
   const L=ROWS.filter(live), cols=[]; DAYS.forEach((d,di)=>d.p.forEach((p,pi)=>{if(p.courses.length&&live({di}))cols.push([di,pi]);}));
   const h1=DAYS.map((d,di)=>{const n=cols.filter(c=>c[0]===di).length;return n?`<th colspan="${n}">${d.day}<small>${d.hj}</small></th>`:''}).join('');
-  const h2=cols.map(([,pi])=>`<th>${pi?'الثانية':'الأولى'}</th>`).join('');
+  const h2=cols.map(([,pi])=>`<th>${PERIODS[pi][0].replace('الفترة ','')}</th>`).join('');
   const body=TRAINERS.filter(t=>L.some(r=>r.trs.includes(t))).map((t,i)=>{
     const mine=L.filter(r=>r.trs.includes(t));
     return `<tr><td>${i+1}</td><td class="td-name"><button type="button" class="lnk" data-go="trainer" data-v="${esc(t)}">${esc(t)}</button></td>`
@@ -580,7 +584,7 @@ function optsHtml(){
   if(DAYS.every((d,i)=>ended(i)))return navHtml()+`<h2 class="ttl">${K.ask}</h2><div class="empty">انتهت الاختبارات النهائية لهذا الفصل.<br>لمراجعة ما مضى افتح «الجميع» ثم «عرض ما انتهى».</div>`;
   return navHtml()+`<h2 class="ttl">${K.ask}</h2>`
     +(K.flt?`<input class="flt" id="flt" type="text" ${K.num?'inputmode="numeric"':''} placeholder="${K.flt}" aria-label="${K.flt}" autocomplete="off">`:'')
-    +`<div class="opts${K.small?' small':''}">`+K.list().filter(([v])=>ROWS.some(r=>live(r)&&K.row(r,v))||GENS.some(g=>live(g)&&K.gen(g,v))).map(([v,t,s])=>`<button type="button" class="op${K.small&&isNaN(t)?' wide':''}" data-go="${kind}" data-v="${esc(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')
+    +`<div class="opts${K.small?' small':''}">`+K.list().filter(([v])=>ROWS.some(r=>live(r)&&K.row(r,v))||GENS.some(g=>live(g)&&K.gen(g,v))).map(([v,t,s,aka])=>`<button type="button" data-aka="${esc(aka||'')}" class="op${K.small&&isNaN(t)?' wide':''}" data-go="${kind}" data-v="${esc(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')
     +`</div><p class="note" id="noOp" hidden>لا يوجد خيار بهذا النص. امسح ما كتبته لتظهر الخيارات كلها.</p>`;
 }
 function resultHtml(){
@@ -739,7 +743,7 @@ $('main').addEventListener('input',e=>{
   if(e.target.id!=='flt')return;
   const q=norm(e.target.value); let n=0;
   document.querySelectorAll('.op').forEach(o=>{
-    const w=norm([...o.childNodes].map(c=>c.textContent).join(' ')).split(' ');
+    const w=norm([...o.childNodes].map(c=>c.textContent).join(' ')+' '+o.dataset.aka).split(' ');
     const ok=!q||w.some((_,i)=>{const s=w.slice(i).join(' ');return s.startsWith(q)||(s.startsWith('ال')&&s.slice(2).trim().startsWith(q));});
     o.hidden=!ok; n+=ok;
   });
