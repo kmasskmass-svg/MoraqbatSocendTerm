@@ -47,6 +47,9 @@
     .hdr-col{font-size:14px;font-weight:500;color:var(--gold2);margin-bottom:7px}
     .hdr-title{font-size:17px;font-weight:700;line-height:1.55}
     .hdr-sub{font-size:13px;color:rgba(255,255,255,.8);margin-top:4px}
+    .hdr-inst{margin-top:10px;background:var(--gold2);color:var(--navy);border:0;border-radius:8px;padding:9px 20px;font-size:15px;font-weight:700;cursor:pointer}
+    @media print{.hdr-inst{display:none!important}}
+    .shot .hdr-inst{display:none}
 
     /* SCREENS */
     .nb{white-space:nowrap}
@@ -282,6 +285,7 @@
     <div class="hdr-col">الكلية التقنية بأبها | قسم تقنيات الأعمال</div>
     <h1 class="hdr-title">جدول قاعات ولجان الاختبارات النهائية</h1>
     <div class="hdr-sub"><span class="nb">التدريب الصباحي |</span> <span class="nb"><bdi>1448/07/15</bdi> – <bdi>1448/07/25</bdi> <span>هـ</span></span> | <span class="nb"><bdi>2026/12/24</bdi> – <bdi>2027/01/03</bdi> <span>م</span></span></div>
+    <button type="button" class="hdr-inst" id="hInst" hidden>⬇ تثبيت التطبيق على جوالك</button>
   </div>
 </header>
 
@@ -859,6 +863,8 @@ function statsHtml(){
 }
 function render(){
   const m=$('main');
+  // زر التثبيت في الرأس يظهر في الرئيسية ما لم يكن التطبيق مثبتًا
+  $('hInst').hidden=standalone||kind!=='';
   if(!kind)m.innerHTML=homeHtml();
   // ورقة المراقب طولية، وبقية الطباعة عرضية
   $('pgsz').textContent=kind==='mq-name'&&val?'@page{size:A4 portrait;margin:14mm}':'';
@@ -993,7 +999,8 @@ window.addEventListener('popstate',()=>{if($('dlg').open)$('dlg').close();readHa
 const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let prompt0=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt0=e;if(kind==='install')render();});
-window.addEventListener('appinstalled',()=>{prompt0=null;if(kind==='install')go('');});
+$('hInst').addEventListener('click',()=>{if(prompt0)ACT.install();else go('install');});
+window.addEventListener('appinstalled',()=>{$('hInst').hidden=true;prompt0=null;if(kind==='install')go('');});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 // يُحدَّث العرض وحده متى انتهى يوم أو تغيّر التاريخ، ولو بقي التطبيق مفتوحًا
