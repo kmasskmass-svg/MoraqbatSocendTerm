@@ -1,5 +1,5 @@
 // يحفظ التطبيق للعمل دون إنترنت، ويجلب أحدث نسخة من الصفحة كلما وُجد اتصال
-const CACHE = 'lijan-1448-9';
+const CACHE = 'lijan-1448-11';
 const FILES = ['./', 'manifest.webmanifest', 'fonts.css', 'html2canvas.min.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
