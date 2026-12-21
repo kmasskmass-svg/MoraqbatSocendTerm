@@ -199,6 +199,19 @@
     @media print{.tiles{grid-template-columns:repeat(4,1fr);gap:8px}.sts{columns:2;margin-top:6px}.st{padding:10px 14px;margin-bottom:8px}.st li{padding:1px 0;grid-template-columns:200px 1fr 120px}.st .v{display:grid;grid-template-columns:24px 1fr}.st .v small{align-self:center}.tile{padding:6px 12px}.tile b{font-size:22px}.st:not([open]):is(details){display:none}.note{padding-top:4px}}
     .shot .st:not([open]):is(details){display:none}
 
+    .mqc{max-width:760px}
+    .mqc .ex{display:grid;grid-template-columns:104px 1fr 104px;background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-top:10px;break-inside:avoid}
+    .mqc .dt{background:var(--navy);color:#fff;text-align:center;padding:12px 6px;line-height:1.5}.mqc .dt b{display:block;font-size:18px;color:var(--gold2)}.mqc .dt span{display:block;font-size:13px}
+    .mqc .in{padding:12px 16px}.mqc h3{font-size:18px;color:var(--navy)}.mqc .in p{font-size:14px;color:var(--textmd);line-height:1.7}.mqc .lnk{display:inline;padding:0;font-size:14px;color:var(--navy);font-weight:700}
+    .mqc .rm2{text-align:center;border-right:1.5px dashed var(--border);display:flex;flex-direction:column;justify-content:center}.mqc .rm2 span{font-size:13px;color:var(--textmd)}.mqc .rm2 b{font-size:30px;color:var(--navy)}
+    @media (max-width:640px){.mqc .ex{grid-template-columns:84px 1fr 76px}.mqc .in{padding:10px 12px}}
+
+    .flt.big{max-width:none;font-size:18px;padding:14px 16px;border:2px solid var(--navy);border-radius:11px;margin:6px 0 2px}
+    .hint{font-size:13px;margin-bottom:12px;line-height:2.1}
+    .ex-q{border:1px solid var(--border);background:#fff;border-radius:6px;padding:1px 8px;font-size:13px;color:var(--navy);cursor:pointer;white-space:nowrap}
+    #qres{margin-bottom:22px}
+    #qres .res-bar .abtn{margin-right:8px;padding:6px 12px;font-size:13px}
+
     /* IMAGE DIALOG */
     .dlg{margin:auto;border:0;border-radius:14px;padding:18px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--text);direction:rtl}
     .dlg::backdrop{background:rgba(10,26,39,.65)}
@@ -438,6 +451,39 @@ const DAYS = [
     {gen:['السلوك الوظيفي','اسلك101','سلوك وظيفي اسلك201'], reserve:'', courses:[]}]}
 ];
 
+
+/* ── المراقبات: من جدول «المراقبات الأساسية» ─────────────────────
+   كل عمود فترة [اليوم، الفترة]، وكل صف مراقب وقاعته في كل عمود ('' = لا مراقبة) */
+const MQ_SLOTS=[[0,0],[0,1],[1,0],[1,1],[2,1],[3,0],[4,0],[4,1],[5,0],[5,1],[6,0]];
+const MQ_TABLE=[
+  ['عبدالله سعد سعيد آل حميد العسيري',      [301,'',308,301,'',304,'','',305,306,308]],
+  ['ابراهيم سعيد عوضه الشهراني',            [301,303,'','',301,301,'','',301,301,301]],
+  ['عبدالرحمن عبدالله سعد الرعيني',          [308,304,305,'','','',305,'',303,302,302]],
+  ['حسن مانع سعيد ال عمير',                 [303,301,302,'',302,302,308,'','','',303]],
+  ['حسن احمد الحسن السيد',                  [302,301,301,'',301,'','','',302,302,302]],
+  ['تركي أحمد محمد حسن عسيري',              [302,'',301,301,302,'',303,'',301,301,'']],
+  ['ظافر عبدالله سلطان الشهري',             [305,302,303,'',304,'',303,301,'','',301]],
+  ['ظافر سعيد عبدالله ال صنيج',             [305,302,303,'',305,'',302,'','','',304]],
+  ['خالد عبدالله سعد ال محمد بن سعيد',       [303,'',306,302,303,302,301,303,'','','']],
+  ['عبدالعزيز عبدالله ناصر حرمل',            [309,303,305,'','',304,'','',304,305,306]],
+  ['محمد علي سعيد عسيري',                   [304,306,311,'','','',302,'',306,308,311]],
+  ['سعيد بن عبدالرحمن بن محمد ال بهيش الشهري',[304,'',302,302,'','',301,'',302,303,312]],
+  ['عضوان سعيد محمد الاحمري',               [310,304,309,303,'',305,306,'','','',309]],
+  ['عبدالله يحيى محمد ال فائع',              [310,305,309,304,303,'',306,'','','',308]],
+  ['علي محمد سعد عسيري',                    [311,305,304,'','',306,'','',308,306,310]],
+  ['ناصر علي عبدالله ال مانع',               [306,306,312,'','',308,309,303,'','',311]],
+  ['عبد الله صالح محمد آل قبيل',             [306,'',304,303,'',303,304,302,'','',304]],
+  ['عبدالرحمن بن سعيد بن محمد آل حمحوم',     [308,'',306,'','','',304,301,303,'',305]],
+  ['عبدالعزيز هادي محمد آل دلهام القحطاني',   [309,'',308,305,'',305,'','',305,'',306]],
+  ['علي محمد ابراهيم ال موسى',               [311,'',311,'','','',308,304,309,303,309]],
+  ['كليب احمد ضيف الله الزهراني',            [312,'',310,304,'',306,'','',306,'',310]],
+  ['محمد جبران سعيد ال سفران',               [312,'',310,'','','',309,'',308,308,303]],
+  ['خالد مداوي علي القحطاني',                [313,'',312,305,'',301,310,302,'','',312]],
+  ['يحيى محمد ناصر عسيري',                  [313,'','','',305,308,310,304,309,304,'']],
+  ['عبدالسلام عبدالله مسفر القحطاني',         ['','','','',304,303,305,'',304,304,305]],
+  ['عبدالله سعيد فهد القحطاني',              ['','','','','','','','','',305,'']]
+];
+
 /* ── أدوات ────────────────────────────────────────────────────── */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -481,6 +527,26 @@ const store = { get(){try{return localStorage.getItem('lijan-my')||''}catch(e){r
                 set(v){try{v?localStorage.setItem('lijan-my',v):localStorage.removeItem('lijan-my')}catch(e){}} };
 let my = store.get(); if(!TRAINERS.includes(my)) my='';
 
+/* ── المراقبات: التجهيز ──────────────────────────────────────── */
+const PROCTORS = MQ_TABLE.map(x=>x[0]);
+const MQ = MQ_TABLE.flatMap(([name,cells])=>cells.map((room,i)=>room===''?null:{name,room,di:MQ_SLOTS[i][0],pi:MQ_SLOTS[i][1]}).filter(Boolean));
+// لجان القاعة في الفترة: من جدول اللجان
+const comOf = m => ROWS.filter(r=>r.di===m.di&&r.pi===m.pi&&r.room===m.room);
+const mates = m => MQ.filter(x=>x!==m&&x.di===m.di&&x.pi===m.pi&&x.room===m.room).map(x=>x.name);
+const mqStore = { get(){try{return localStorage.getItem('lijan-mq')||''}catch(e){return ''}},
+                  set(v){try{v?localStorage.setItem('lijan-mq',v):localStorage.removeItem('lijan-mq')}catch(e){}} };
+let myMq = mqStore.get(); if(!PROCTORS.includes(myMq)) myMq='';
+const nMq = n => cnt(n,'مراقبة واحدة','مراقبتان','مراقبات','مراقبة');
+const slotName = (di,pi) => `${DAYS[di].day} ${DAYS[di].hj} — ${PERIODS[pi][0]}`;
+const MQK = {
+  'mq-all':{name:'الكل',icon:'📋',row:()=>true,title:()=>'جميع المراقبات'},
+  'mq-name':{name:'المراقب',icon:'👤',ask:'اختر المراقب',flt:'اكتب أول الاسم للتصفية',list:()=>PROCTORS.map(t=>[t,t,nMq(MQ.filter(m=>live(m)&&m.name===t).length)]),row:(m,v)=>m.name===v,title:v=>`المراقب: ${esc(v)}`},
+  'mq-day':{name:'اليوم',icon:'📅',ask:'اختر اليوم',list:()=>DAYS.map((d,i)=>[d.iso,d.day+(d.iso===TODAY?' (اليوم)':''),`${d.hj}هـ — ${nMq(MQ.filter(m=>m.di===i).length)}`]),row:(m,v)=>DAYS[m.di].iso===v,title:v=>{const d=DAYS.find(d=>d.iso===v);return `مراقبات ${d.day} ${HJ(d)}`;}},
+  'mq-slot':{name:'الفترة',icon:'🕗',ask:'اختر الفترة',list:()=>MQ_SLOTS.map(([di,pi])=>[`${DAYS[di].iso}-${pi}`,`${DAYS[di].day} ${DAYS[di].hj}`,`${PERIODS[pi][0]} ${PERIODS[pi][1]} — ${nMq(MQ.filter(m=>m.di===di&&m.pi===pi).length)}`]),row:(m,v)=>`${DAYS[m.di].iso}-${m.pi}`===v,title:v=>{const [di,pi]=MQ_SLOTS.find(([d,p])=>`${DAYS[d].iso}-${p}`===v);return slotName(di,pi);}},
+  'mq-room':{name:'القاعة',icon:'🚪',ask:'اختر القاعة',small:true,list:()=>uniq(MQ.map(m=>m.room)).sort((a,b)=>a-b).map(r=>[String(r),r]),row:(m,v)=>String(m.room)===v,title:v=>`مراقبات القاعة ${v}`},
+  'mq-course':{name:'المادة',icon:'📘',ask:'اختر المادة',flt:'اكتب اسم المادة أو رمزها',list:()=>COURSES.filter(c=>!c.gen).map(c=>[c.code,c.course,c.code]),row:(m,v)=>comOf(m).some(r=>r.code===v),title:v=>{const c=COURSES.find(c=>c.code===v);return `مراقبات ${esc(c.course)}${codeHtml(c.code)}`;}}
+};
+
 /* ── الأزرار وما يعرضه كل منها ────────────────────────────────── */
 // list: الخيارات [القيمة، النص، سطر صغير] — row/gen: ما يطابق الخيار — title: عنوان النتيجة
 const KINDS = {
@@ -498,19 +564,20 @@ const KINDS = {
 };
 
 /* ── الشاشة الحالية (محفوظة في الرابط ليُشارَك كما هو) ─────────── */
-let kind='', val='', view='days';
+let kind='', val='', view='days', q='';
 function readHash(){
   const h=new URLSearchParams(location.hash.slice(1));
-  kind=h.get('k')||''; val=h.get('v')||''; if(val==='اسلك201')val='اسلك101'; // رمز المقرر في النسخة السابقة
+  q=h.get('q')||''; kind=h.get('k')||''; val=h.get('v')||''; if(val==='اسلك201')val='اسلك101'; // رمز المقرر في النسخة السابقة
   view=h.get('g')?'grid':'days';
-  if(kind!=='install'&&kind!=='stats'&&!KINDS[kind]){kind='';val='';}
+  if(kind!=='install'&&kind!=='stats'&&kind!=='lj'&&!KINDS[kind]&&!MQK[kind]){kind='';val='';}
+  if(MQK[kind]&&kind!=='mq-all'&&val&&!MQK[kind].list().some(o=>o[0]===val))val='';
   if(KINDS[kind]&&kind!=='all'&&val&&!KINDS[kind].list().some(o=>o[0]===val))val='';
 }
 function go(k,v,g){
   const h=new URLSearchParams(); if(k)h.set('k',k); if(v)h.set('v',v); if(g)h.set('g','1');
   const u=h.toString()?'#'+h:location.pathname+location.search;
   try{history.pushState(null,'',u)}catch(e){}
-  showOld=false; kind=k||'';val=v||'';view=g?'grid':'days'; render(); window.scrollTo(0,0); $('main').focus({preventScroll:true});
+  showOld=false; if(k!=='')q=''; kind=k||'';val=v||'';view=g?'grid':'days'; render(); window.scrollTo(0,0); $('main').focus({preventScroll:true});
 }
 
 /* ── العرض: جدول اللجان ───────────────────────────────────────── */
@@ -572,13 +639,53 @@ const found=()=>{const K=KINDS[kind];return [ROWS.filter(r=>live(r)&&K.row(r,val
 // عدد الأيام المنتهية التي فيها ما يطابق الاختيار
 const pastDays=()=>{const K=KINDS[kind];return new Set([...ROWS.filter(r=>K.row(r,val)),...GENS.filter(g=>K.gen(g,val))].map(r=>r.di).filter(ended)).size;};
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+// الواجهة الأولى: المراقبات وخانة البحث الموحد. واللجان خلف زر صغير
 function homeHtml(){
-  return `<h2 class="ask">ماذا تريد أن تعرض؟</h2><div class="menu">`
-    +Object.entries(KINDS).map(([k,K])=>`<button type="button" class="mb${k==='all'?' all':''}" data-go="${k}"><i aria-hidden="true">${K.icon}</i>${K.name}</button>`).join('')
-    +`</div><div class="menu2">${my?`<button type="button" class="abtn" data-go="trainer" data-v="${esc(my)}">⭐ لجاني: ${esc(my)}</button>`:''}`
-    +`<button type="button" class="abtn" data-go="stats">📊 إحصاءات</button>${standalone?'':'<button type="button" class="abtn abtn-img" data-go="install">⬇ تثبيت التطبيق</button>'}</div>`;
+  return `<h2 class="ask"><label for="q">ابحث في المراقبات</label></h2>
+    <input class="flt big" id="q" type="search" enterkeyhint="search" autocomplete="off" value="${esc(q)}" placeholder="اسمك أو المادة أو التاريخ أو القاعة">
+    <p class="mut hint">أمثلة: ${['مداوي','خالد القحطاني','محاسبة تكاليف','محسب241','22/7','الخميس','305'].map(x=>`<button type="button" class="ex-q" data-q="${x}"><bdi>${x}</bdi></button>`).join(' ')}</p>
+    <div id="qres" aria-live="polite">${qHtml()}</div>
+    <div class="menu">`
+    +Object.entries(MQK).map(([k,K])=>`<button type="button" class="mb${k==='mq-all'?' all':''}" data-go="${k}"><i aria-hidden="true">${K.icon}</i>${K.name}</button>`).join('')
+    +`</div><div class="menu2">${myMq?`<button type="button" class="abtn" data-go="mq-name" data-v="${esc(myMq)}">⭐ مراقباتي</button>`:''}`
+    +`<button type="button" class="abtn" data-go="lj">📋 جدول اللجان</button><button type="button" class="abtn" data-go="stats">📊 إحصاءات</button>${standalone?'':'<button type="button" class="abtn abtn-img" data-go="install">⬇ تثبيت التطبيق</button>'}</div>`;
 }
-const navHtml=back=>`<div class="bar"><button type="button" class="abtn" data-go="">⌂ الرئيسية</button>${back?`<button type="button" class="abtn" data-go="${kind}">تغيير الاختيار</button>`:''}</div>`;
+function ljHtml(){
+  return navHtml()+`<h2 class="ask">جدول اللجان: ماذا تريد أن تعرض؟</h2><div class="menu">`
+    +Object.entries(KINDS).map(([k,K])=>`<button type="button" class="mb${k==='all'?' all':''}" data-go="${k}"><i aria-hidden="true">${K.icon}</i>${K.name}</button>`).join('')
+    +`</div><div class="menu2">${my?`<button type="button" class="abtn" data-go="trainer" data-v="${esc(my)}">⭐ لجاني: ${esc(my)}</button>`:''}</div>`;
+}
+
+/* ── البحث الموحد في المراقبات ───────────────────────────────────
+   كل كلمة يكتبها المستخدم يجب أن تطابق شيئًا في المراقبة: كلمة من اسم المراقب
+   أو من اسم المادة، أو رمزها، أو رقم القاعة، أو الشعبة، أو اليوم، أو التاريخ */
+const wordHit=(text,t)=>norm(text).split(' ').some(w=>w.startsWith(t)||(w.startsWith('ال')&&w.slice(2).startsWith(t)));
+const dateKey=s=>s.split('/').map(x=>String(+x)).join('/');
+function tokHit(m,t){
+  const d=DAYS[m.di], c=comOf(m);
+  if(/^[\d/]+$/.test(t)){
+    if(t.includes('/'))return dateKey(d.hj).startsWith(dateKey(t))||dateKey(d.iso.split('-').reverse().join('/')).startsWith(dateKey(t));
+    if(t.length>=4)return c.some(r=>r.sec.split(' / ').some(x=>x.startsWith(t)));
+    return String(m.room).startsWith(t)||c.some(r=>norm(r.code).replace(/\D/g,'')===t);
+  }
+  const k=t.replace(/ /g,'');
+  return wordHit(m.name,t)||wordHit(d.day,t)||c.some(r=>wordHit(r.course,t)||norm(r.code).startsWith(k));
+}
+function qMatch(){
+  // رمز مكتوب مفصولًا مثل «محسب 241» يُضم قبل التقسيم
+  const toks=norm(q).replace(/(^| )([\u0621-\u064a]{4}) (\d{3})(?= |$)/g,'$1$2$3').split(' ').filter(Boolean);
+  return toks.length?MQ.filter(m=>live(m)&&toks.every(t=>tokHit(m,t))):null;
+}
+function qHtml(){
+  const hits=qMatch(); if(!hits)return '';
+  if(!hits.length)return `<div class="empty">لا توجد مراقبة تطابق «${esc(q.trim())}»${DAYS.some((d,i)=>ended(i))?' في الأيام المتبقية':''}.<br>جرّب كلمة واحدة من الاسم أو المادة.</div>`;
+  const names=uniq(hits.map(m=>m.name));
+  const nameQuery=norm(q).split(' ').some(t=>!/\d/.test(t)&&hits.some(m=>wordHit(m.name,t)));
+  if(names.length===1)return `<div class="res-bar"><b>${esc(names[0])}</b>: ${nMq(hits.length)} <button type="button" class="abtn" data-go="mq-name" data-v="${esc(names[0])}">صفحته: التقويم والصورة وحفظ الاسم</button></div>`+mqCardsHtml(hits);
+  return (nameQuery&&names.length<=12?`<p class="res-bar">وُجد ${cnt(names.length,'مراقب واحد','مراقبان','مراقبين','مراقبًا')}. اختر اسمك:</p><div class="opts">${names.map(n=>`<button type="button" class="op" data-go="mq-name" data-v="${esc(n)}">${esc(n)}<small>${nMq(hits.filter(m=>m.name===n).length)}</small></button>`).join('')}</div>`:`<div class="res-bar"><b>${nMq(hits.length)}</b> في ${cnt(new Set(hits.map(m=>m.di+'-'+m.pi+'-'+m.room)).size,'لجنة واحدة','لجنتين','لجان','لجنة')}</div>`+mqDaysHtml(hits));
+}
+
+const navHtml=back=>`<div class="bar"><button type="button" class="abtn" data-go="">⌂ الرئيسية</button>${KINDS[kind]?'<button type="button" class="abtn" data-go="lj">📋 جدول اللجان</button>':''}${back?`<button type="button" class="abtn" data-go="${kind}">تغيير الاختيار</button>`:''}</div>`;
 function optsHtml(){
   const K=KINDS[kind];
   if(DAYS.every((d,i)=>ended(i)))return navHtml()+`<h2 class="ttl">${K.ask}</h2><div class="empty">انتهت الاختبارات النهائية لهذا الفصل.<br>لمراجعة ما مضى افتح «الجميع» ثم «عرض ما انتهى».</div>`;
@@ -601,6 +708,82 @@ function resultHtml(){
     +(kind==='all'?`<div class="tabs"><button type="button" class="tab" data-go="all" aria-pressed="${!grid}">حسب الأيام</button><button type="button" class="tab" data-go="all" data-g="1" aria-pressed="${grid}">حسب المدربين</button></div>`:'')
     +(grid?gridHtml():nextHtml(hits,gens)+daysHtml(hits,gens))+oldBtn;
 }
+/* ── شاشات المراقبات ──────────────────────────────────────────── */
+const mqFound=()=>MQ.filter(m=>live(m)&&MQK[kind].row(m,val));
+function mqOptsHtml(){
+  const K=MQK[kind];
+  const opts=K.list().filter(([v])=>MQ.some(m=>live(m)&&K.row(m,v)));
+  return navHtml()+`<h2 class="ttl">${K.ask}</h2>`
+    +(K.flt?`<input class="flt" id="flt" type="text" placeholder="${K.flt}" aria-label="${K.flt}" autocomplete="off">`:'')
+    +(opts.length?`<div class="opts${K.small?' small':''}">`+opts.map(([v,t,s])=>`<button type="button" class="op" data-go="${kind}" data-v="${esc(v)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')+'</div>':'<div class="empty">انتهت المراقبات لهذا الفصل.</div>')
+    +`<p class="note" id="noOp" hidden>لا يوجد خيار بهذا النص. امسح ما كتبته لتظهر الخيارات كلها.</p>`;
+}
+// جدول الفترة: القاعة، ولجنتها، ومراقبوها
+function mqDaysHtml(list){
+  const me=kind==='mq-name'?val:'';
+  return DAYS.map((d,di)=>{
+    const pers=PERIODS.map((P,pi)=>{
+      const x=list.filter(m=>m.di===di&&m.pi===pi); if(!x.length)return '';
+      const rooms=uniq(x.map(m=>m.room)).sort((a,b)=>a-b);
+      const body=rooms.map(room=>{
+        const c=comOf({di,pi,room}), names=MQ.filter(m=>m.di===di&&m.pi===pi&&m.room===room).map(m=>m.name);
+        return `<tr><td class="room">${room}</td><td class="c-name">${c.map(r=>`${esc(r.course)}<span class="code">لجنة ${r.com}، شعبة ${secHtml(r.sec)}</span>`).join('<br>')||'—'}</td><td class="c-name">${names.map(n=>n===me?`<b>${esc(n)}</b>`:`<button type="button" class="lnk" data-go="mq-name" data-v="${esc(n)}">${esc(n)}</button>`).join('<br>')}</td></tr>`;
+      }).join('');
+      return `<section class="per"><h3><b>${P[0]}</b> | ${P[1]}</h3><table><thead><tr><th>القاعة</th><th class="c-name">اللجنة</th><th class="c-name">المراقبون</th></tr></thead><tbody>${body}</tbody></table></section>`;
+    }).filter(Boolean);
+    if(!pers.length)return '';
+    return `<article class="day"><div class="day-h"><h2>${d.day}</h2><span class="hj">${HJ(d)}</span><span class="gr">${gDate(d.iso)}<span>م</span></span>${d.iso===TODAY?'<span class="today">اليوم</span>':''}</div><div class="periods${pers.length===1?' one':''}">${pers.join('')}</div></article>`;
+  }).join('');
+}
+// جدول المراقبين المجمّع كجدول رئيس القسم
+function mqGridHtml(list){
+  const cols=MQ_SLOTS.filter(([di])=>list.some(m=>m.di===di));
+  const h1=DAYS.map((d,di)=>{const n=cols.filter(c=>c[0]===di).length;return n?`<th colspan="${n}">${d.day}<small>${d.hj}</small></th>`:''}).join('');
+  const h2=cols.map(([,pi])=>`<th>${PERIODS[pi][1].replace(/ .*/,'')}</th>`).join('');
+  const names=PROCTORS.filter(n=>list.some(m=>m.name===n));
+  const body=names.map((n,i)=>{const mine=list.filter(m=>m.name===n);
+    return `<tr><td>${i+1}</td><td class="td-name"><button type="button" class="lnk" data-go="mq-name" data-v="${esc(n)}">${esc(n)}</button></td>`
+      +cols.map(([di,pi])=>{const x=mine.find(m=>m.di===di&&m.pi===pi);return x?`<td class="r">${x.room}</td>`:'<td class="r empty-c">—</td>'}).join('')+`<td class="tot">${mine.length}</td></tr>`;}).join('');
+  const foot=cols.map(([di,pi])=>`<td>${list.filter(m=>m.di===di&&m.pi===pi).length}</td>`).join('');
+  return `<div class="tbl-wrap"><table class="mt"><thead><tr><th rowspan="2">م</th><th rowspan="2" class="td-name">اسم المراقب</th>${h1}<th rowspan="2">المجموع</th></tr><tr>${h2}</tr></thead><tbody>${body}</tbody><tfoot><tr><td></td><td class="td-name">إجمالي المراقبات</td>${foot}<td class="tot">${list.length}</td></tr></tfoot></table></div>`;
+}
+// بطاقات المراقب: موعدًا موعدًا مع زميله
+function mqCardsHtml(list){
+  return `<div class="mqc">`+list.slice().sort((a,b)=>startOf(a.di,a.pi)-startOf(b.di,b.pi)).map(m=>{const c=comOf(m),d=DAYS[m.di];
+    return `<article class="ex"><div class="dt"><b>${d.day}</b><span>${d.hj}</span><span>${gDate(d.iso)}</span></div><div class="in"><h3>${PERIODS[m.pi][1]}${d.iso===TODAY?' <span class="today">اليوم</span>':''}</h3><p>${c.map(r=>`${esc(r.course)}، لجنة ${r.com}، شعبة ${secHtml(r.sec)}، ${r.n} متدربًا`).join('<br>')}</p><p>معه: ${mates(m).map(n=>`<button type="button" class="lnk" data-go="mq-name" data-v="${esc(n)}">${esc(n)}</button>`).join('، ')||'—'}</p></div><div class="rm2"><span>القاعة</span><b>${m.room}</b></div></article>`;}).join('')+`</div>`;
+}
+function mqNext(list){
+  const up=list.map(m=>({m,t:+startOf(m.di,m.pi)})).filter(x=>x.t>Date.now()).sort((a,b)=>a.t-b.t)[0];
+  if(!up)return '';
+  const {di,pi}=up.m, d=DAYS[di], left=Math.round((Date.parse(d.iso)-Date.parse(ksaDay(Date.now())))/864e5);
+  const when=left===0?'اليوم':left===1?'غدًا':left===2?'بعد يومين':`بعد ${nDay(left)}`;
+  return `<div class="next"><b>أقرب مراقبة ${when}:</b> ${d.day} ${HJ(d)}، ${PERIODS[pi][0]} ${PERIODS[pi][1]}${kind==='mq-name'?`، القاعة ${up.m.room}`:''}</div>`;
+}
+function mqResultHtml(){
+  const K=MQK[kind], list=mqFound(), grid=kind==='mq-all'&&view==='grid';
+  const past=new Set(MQ.filter(m=>K.row(m,val)&&ended(m.di)).map(m=>m.di)).size;
+  const oldBtn=past?`<div class="bar"><button type="button" class="abtn" data-act="old">${showOld?'إخفاء ما انتهى':`عرض ما انتهى (${nDay(past)})`}</button></div>`:'';
+  if(!list.length)return navHtml(kind!=='mq-all')+`<h2 class="ttl">${K.title(val)}</h2><div class="empty">انتهت المراقبات في هذا الاختيار.</div>`+oldBtn;
+  const days=new Set(list.map(m=>m.di)).size, people=new Set(list.map(m=>m.name)).size, rooms=new Set(list.map(m=>m.di+'-'+m.pi+'-'+m.room)).size;
+  const sum=`${past&&!showOld?'المتبقي: ':''}<b>${nMq(list.length)}</b>${kind==='mq-name'?'':`، و<b>${people}</b> مراقبًا في <b>${rooms}</b> لجنة`}${kind==='mq-day'||kind==='mq-slot'?'':` خلال ${days===2?'يومين':nDay(days)}`}`;
+  return navHtml(kind!=='mq-all')+`<h2 class="ttl">${K.title(val)}</h2><div class="res-bar">${sum}</div>`
+    +`<div class="bar acts"><button type="button" class="abtn" data-act="share">🔗 مشاركة</button><button type="button" class="abtn" data-act="print">🖨 طباعة</button><button type="button" class="abtn" data-act="img">📸 صورة</button>`
+    +(kind==='mq-name'?`<button type="button" class="abtn" data-act="mqics">📆 إضافة إلى التقويم</button><button type="button" class="abtn" data-act="mqmine">${myMq===val?'✕ إلغاء حفظ اسمي':'☆ هذا اسمي، احفظه'}</button>`:'')+`</div>`
+    +(kind==='mq-all'?`<div class="tabs"><button type="button" class="tab" data-go="mq-all" data-g="1" aria-pressed="${grid}">حسب المراقبين</button><button type="button" class="tab" data-go="mq-all" aria-pressed="${!grid}">حسب الأيام</button></div>`:'')
+    +(grid?mqGridHtml(list):mqNext(list)+(kind==='mq-name'?mqCardsHtml(list):mqDaysHtml(list)))+oldBtn;
+}
+function mqIcs(list){
+  const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''), e=t=>t.replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/\n/g,'\\n');
+  const fold=l=>{let o='',n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1;}o+=c;n+=b;}return o;};
+  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abha TVTC//Proctoring 1448//AR','CALSCALE:GREGORIAN'];
+  list.forEach(m=>{const c=comOf(m);
+    out.push('BEGIN:VEVENT',`UID:mq-${DAYS[m.di].iso}-${m.pi+1}-${m.room}-${PROCTORS.indexOf(m.name)}@abha-exams-1448`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(startOf(m.di,m.pi))}`,
+      `SUMMARY:${e(`مراقبة قاعة ${m.room}: ${uniq(c.map(r=>r.course)).join('، ')}`)}`,`LOCATION:${e('الكلية التقنية بأبها، قاعة '+m.room)}`,
+      `DESCRIPTION:${e(PERIODS[m.pi].join(' ')+'\n'+c.map(r=>`لجنة ${r.com}: ${r.course} (${r.code})، شعبة ${r.sec}، ${r.n} متدربًا`).join('\n')+'\nمعه: '+mates(m).join('، '))}`,
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:تذكير بالمراقبة','TRIGGER:-PT1H','END:VALARM','END:VEVENT');});
+  return out.concat('END:VCALENDAR').map(fold).join('\r\n')+'\r\n';
+}
+
 /* ── الإحصاءات: تُحسب من البيانات نفسها، فتتغير بتغيرها ────────── */
 function statsHtml(){
   const seats=a=>a.reduce((x,r)=>x+r.n,0), slots=a=>new Set(a.map(r=>r.di+'-'+r.pi)).size;
@@ -626,6 +809,7 @@ function statsHtml(){
     +tile(COURSES.length,'المواد',`${COURSES.length-gens} للقسم و${gens} للدراسات العامة`)
     +tile(SECS.length,'الشُّعب',merged.length?`${merged.reduce((a,r)=>a+r.sec.split(' / ').length,0)} منها مدموجة في ${nCom(merged.length)}`:'')
     +tile(TRAINERS.length,'مدربو الشعب')
+    +tile(PROCTORS.length,'المراقبون',`${nMq(MQ.length)}، من ${Math.min(...PROCTORS.map(n=>MQ.filter(m=>m.name===n).length))} إلى ${Math.max(...PROCTORS.map(n=>MQ.filter(m=>m.name===n).length))} لكل مراقب`)
     +tile(seats(ROWS),'مقاعد الاختبار',`متوسط اللجنة ${Math.round(seats(ROWS)/ROWS.length)}، من ${Math.min(...ns)} إلى ${Math.max(...ns)}`)
     +`</div><p class="note">مقاعد الاختبار مجموع أعداد اللجان لا عدد الأشخاص، لأن المتدرب يُحسب في كل مادة يختبرها. ولا تشمل مواد مبنى الدراسات العامة، فأعدادها ليست في الجدول.</p>
     <div class="sts">`
@@ -638,12 +822,14 @@ function statsHtml(){
 function render(){
   const m=$('main');
   if(!kind)m.innerHTML=homeHtml();
+  else if(kind==='lj')m.innerHTML=ljHtml();
   else if(kind==='stats')m.innerHTML=statsHtml();
   else if(kind==='install'){
     m.innerHTML=navHtml(); m.append($('instT').content.cloneNode(true));
     m.querySelector(`[data-dev=${mobile?'m':'d'}]`).classList.add('mine');
     m.querySelectorAll('.go').forEach(b=>b.hidden=!prompt0);
   }
+  else if(MQK[kind])m.innerHTML=kind!=='mq-all'&&!val?mqOptsHtml():mqResultHtml();
   else if(kind!=='all'&&!val)m.innerHTML=optsHtml();
   else m.innerHTML=resultHtml();
 }
@@ -706,6 +892,8 @@ function flash(btn,msg){const t=btn.textContent;btn.textContent=msg;setTimeout((
 const ACT={
   print(){window.print();},
   old(){showOld=!showOld;render();},
+  mqmine(){myMq=myMq===val?'':val;mqStore.set(myMq);render();},
+  mqics(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([mqIcs(mqFound())],{type:'text/calendar;charset=utf-8'}));a.href=u;a.download='مراقباتي-1448.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);},
   mine(){my=my===val?'':val;store.set(my);render();},
   async share(b){
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){
@@ -719,7 +907,7 @@ const ACT={
   },
   async img(btn){
     const t=btn.textContent; btn.disabled=true; btn.textContent='⏳ جاري التجهيز…';
-    const grid=view==='grid', stats=kind==='stats', W=stats?1000:1240;
+    const grid=view==='grid'&&(kind==='all'||kind==='mq-all'), stats=kind==='stats', W=stats?1000:1240;
     try{
       // الدقة تنخفض تلقائيًّا في الصور الطويلة كي لا تتجاوز حد الجوال
       const scale=Math.min(2,Math.sqrt(16e6/(W*(stats?$('main').offsetHeight+400:grid?1500:document.querySelectorAll('.per tr,.day-h,.gen,.rsv').length*38+300))));
@@ -736,15 +924,22 @@ const ACT={
 };
 $('main').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.q){const i=$('q');i.value=b.dataset.q;i.dispatchEvent(new Event('input',{bubbles:true}));return;}
   if(b.dataset.act)ACT[b.dataset.act](b); else if(b.dataset.go!==undefined)go(b.dataset.go,b.dataset.v,b.dataset.g);
 });
 // تصفية الخيارات: يطابق أول أي كلمة، مع تجاهل الهمزات و"ال" التعريف
 $('main').addEventListener('input',e=>{
+  if(e.target.id==='q'){
+    q=e.target.value; $('qres').innerHTML=qHtml();
+    const h=new URLSearchParams(); if(q.trim())h.set('q',q.trim());
+    try{history.replaceState(null,'',h.toString()?'#'+h:location.pathname+location.search)}catch(err){}
+    return;
+  }
   if(e.target.id!=='flt')return;
-  const q=norm(e.target.value); let n=0;
+  const fq=norm(e.target.value); let n=0;
   document.querySelectorAll('.op').forEach(o=>{
     const w=norm([...o.childNodes].map(c=>c.textContent).join(' ')+' '+o.dataset.aka).split(' ');
-    const ok=!q||w.some((_,i)=>{const s=w.slice(i).join(' ');return s.startsWith(q)||(s.startsWith('ال')&&s.slice(2).trim().startsWith(q));});
+    const ok=!fq||w.some((_,i)=>{const s=w.slice(i).join(' ');return s.startsWith(fq)||(s.startsWith('ال')&&s.slice(2).trim().startsWith(fq));});
     o.hidden=!ok; n+=ok;
   });
   $('noOp').hidden=n>0;
@@ -765,7 +960,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 const stamp=()=>ksaDay(Date.now())+DAYS.filter((d,i)=>ended(i)).length;
 let seen=stamp();
 function tick(){
-  if(stamp()===seen||$('dlg').open||document.activeElement.id==='flt')return;
+  if(stamp()===seen||$('dlg').open||['flt','q'].includes(document.activeElement.id))return;
   seen=stamp(); TODAY=ksaDay(Date.now()); render();
 }
 setInterval(tick,30000);
